@@ -1,0 +1,61 @@
+﻿@inherits MudAutocomplete<T>
+@typeparam T
+<MudAutocomplete T="T"
+                 Adornment="@Adornment"
+                 AdornmentAriaLabel="@AdornmentAriaLabel"
+                 AdornmentColor="@AdornmentColor"
+                 AdornmentIcon="@AdornmentIcon"
+                 AdornmentText="@AdornmentText"
+                 AfterItemsTemplate="@AfterItemsTemplate"
+                 AnchorOrigin="@AnchorOrigin"
+                 AutoFocus="@AutoFocus"
+                 BeforeItemsTemplate="@BeforeItemsTemplate"
+                 Class="@Class"
+                 Clearable="@Clearable"
+                 ClearIcon="@ClearIcon"
+                 CloseIcon="@CloseIcon"
+                 CoerceText="@CoerceText"
+                 CoerceValue="@CoerceValue"
+                 Converter="@Converter"
+                 Counter="@Counter"
+                 DebounceInterval="@DebounceInterval"
+                 Dense="@Dense"
+                 Disabled="@Disabled"
+                 ErrorChanged="@ErrorChanged"
+                 ErrorIdChanged="@ErrorIdChanged"
+                 ErrorTextChanged="@ErrorTextChanged"
+                 For="@For"
+                 FullWidth="@FullWidth"
+                 HelperId="@HelperId"
+                 HelperText="@HelperText"
+                 HelperTextOnFocus="@HelperTextOnFocus"
+                 IconSize="@IconSize"
+                 Immediate="@Immediate"
+                 InputClass="@InputClass"
+                 ItemTemplate="@ItemTemplate"
+                 Label="@Label"
+                 SearchFunc="CustomSearchFunc"
+                 Value="@Value"
+                 ValueChanged="@ValueChanged"/>
+
+@code {
+    [Parameter]
+    public List<T> Options { get; set; } = [];
+
+    private async Task<IEnumerable<T>?>? CustomSearchFunc(string? query, CancellationToken cancellationToken = default)
+    {
+        if (SearchFunc != null)
+        {
+            return await SearchFunc.Invoke(query, cancellationToken);
+        }
+        if (Options.Count > 0)
+        {
+            if (query.IsNullOrWhiteSpace())
+            {
+                return Options;
+            }
+            return Options.Where(o => o?.ToString()?.Contains(query, StringComparison.OrdinalIgnoreCase) == true);
+        }
+        return [];
+    }
+}
