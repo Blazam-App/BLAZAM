@@ -87,7 +87,7 @@
             _ = createRuleModal.ShowAsync();
         }
     }
-
+    private static readonly object _getRulesLock = new();
     private async void GetAllRules() => await GetRulesAsync();
     /// <summary>
     ///
@@ -97,26 +97,29 @@
     public async Task GetRulesAsync(AutomationRule? rule = null)
     {
         LoadingData = true;
-        Context.ChangeTracker.Clear();
-        if (rule == null || !rules.Any(r => r.Id == rule.Id))
+        lock (_getRulesLock)
         {
-            rules.Clear();
-            var allrule = await Context.AutomationRules.ToListAsync();
-            rules = await Context.AutomationRules.Where(r => r.Trigger == ViewFilter.Trigger && r.ActiveDirectoryObjectType == ViewFilter.ObjectType).OrderBy(r => r.Order).ToListAsync();
-        }
-        else
-        {
-            rules[rules.FindIndex(r => r.Id == rule.Id)] = await Context.AutomationRules.Where(r => r.Id == rule.Id).FirstAsync();
+            Context.ChangeTracker.Clear();
 
-        }
-        if (dropContainer != null)
-        {
-            dropContainer.Items = rules;
-        }
+            if (rule == null || !rules.Any(r => r.Id == rule.Id))
+            {
+                rules.Clear();
+                var allrule = Context.AutomationRules.ToList();
+                rules = Context.AutomationRules.Where(r => r.Trigger == ViewFilter.Trigger && r.ActiveDirectoryObjectType == ViewFilter.ObjectType).OrderBy(r => r.Order).ToList();
+            }
+            else
+            {
+                rules[rules.FindIndex(r => r.Id == rule.Id)] = Context.AutomationRules.Where(r => r.Id == rule.Id).First();
 
-        dropContainer?.Refresh();
-        _reloadEvent.Invoke();
+            }
+            if (dropContainer != null)
+            {
+                dropContainer.Items = rules;
+            }
 
+            dropContainer?.Refresh();
+            _reloadEvent.Invoke();
+        }
         LoadingData = false;
     }
 
@@ -158,11 +161,11 @@
     public override void Dispose()
     {
         base.Dispose();
-        if(ViewFilter!=null)
+        if (ViewFilter != null)
         {
             ViewFilter.ObjectTypeChanged -= GetAllRules;
             ViewFilter.TriggerChanged -= GetAllRules;
-        }   
+        }
         RulesSettings.CreateRule -= CreateNewRule;
     }
 }
