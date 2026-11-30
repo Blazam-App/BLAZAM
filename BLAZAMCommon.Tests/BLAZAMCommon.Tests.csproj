@@ -31,8 +31,8 @@
 		<PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
 		<PackageReference Include="Microsoft.NET.Test.Sdk" />
 		<PackageReference Include="Microsoft.Playwright.NUnit" />
+		<PackageReference Include="Microting.EntityFrameworkCore.MySql" />
 		<PackageReference Include="Moq" />
-		<PackageReference Include="Pomelo.EntityFrameworkCore.MySql" />
 		<PackageReference Include="Serilog" />
 		<PackageReference Include="Serilog.Extensions.Logging" />
 		<PackageReference Include="SixLabors.ImageSharp" />
