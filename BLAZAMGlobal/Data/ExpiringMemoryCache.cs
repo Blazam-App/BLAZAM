@@ -46,6 +46,11 @@ namespace BLAZAM.Global.Data
         {
             if (DateTime.Now > _expirationTime)
             {
+                if(_cachedData is IDisposable disposableData)
+                {
+                    disposableData.Dispose();
+                }
+                _cachedData = null;
                 return default;
             }
             return (T?)_cachedData;
