@@ -1,4 +1,5 @@
 ﻿using BLAZAM.Common.Data.Database;
+using BLAZAM.Logger;
 
 namespace BLAZAM.Database.Context
 {
@@ -44,11 +45,18 @@ namespace BLAZAM.Database.Context
         {
             lock (_contextListLock)
             {
-                while (_userContexts.Count>0)
+                while (_userContexts.Count > 0)
                 {
-                    _userContexts[0].Dispose();
-                    _userContexts.RemoveAt(0);
-                    
+                    try
+                    {
+                        _userContexts[0].Dispose();
+                        _userContexts.RemoveAt(0);
+                    }
+                    catch (Exception ex)
+                    {
+                        Loggers.DatabaseLogger.Error(ex,"Error disposing user scoped database context while disposing factory");
+
+                    }
                 }
             }
         }
