@@ -50,12 +50,16 @@ namespace BLAZAM.Database.Context
                     try
                     {
                         _userContexts[0].Dispose();
-                        _userContexts.RemoveAt(0);
+                        
                     }
                     catch (Exception ex)
                     {
                         Loggers.DatabaseLogger.Error(ex,"Error disposing user scoped database context while disposing factory");
 
+                    }
+                    finally
+                    {
+                        _userContexts.RemoveAt(0);
                     }
                 }
             }
