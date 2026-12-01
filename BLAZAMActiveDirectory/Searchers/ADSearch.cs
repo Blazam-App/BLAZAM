@@ -72,7 +72,7 @@ namespace BLAZAM.ActiveDirectory.Searchers
         public int MaxResults { get; set; } = DatabaseCache.ActiveDirectorySettings?.MaxSearchResults ?? 500;
 
         public List<IDirectoryEntryAdapter> Results { get; set; } = new();
-        public string LdapFilter { get; private set; }
+        public string ObjectFilter { get; private set; }
         public bool SearchDeleted { get; set; } = false;
         public bool DisabledOnly { get; set; }
 
@@ -134,7 +134,7 @@ namespace BLAZAM.ActiveDirectory.Searchers
             {
                 SearchRoot ??= ActiveDirectoryContext.SystemInstance.GetDirectoryEntry(DatabaseCache.ActiveDirectorySettings?.ApplicationBaseDN);
 
-                LdapFilter = "(&(|(objectClass=user)(objectClass=group)(objectClass=contact)(objectCategory=computer)(objectClass=organizationalUnit)(objectClass=printQueue)))";
+                ObjectFilter = "(&(|(objectClass=user)(objectClass=group)(objectClass=contact)(objectCategory=computer)(objectClass=organizationalUnit)(objectClass=printQueue)))";
 
 
 
@@ -144,16 +144,16 @@ namespace BLAZAM.ActiveDirectory.Searchers
 
                 if (EnabledOnly == false)
                 {
-                    //LdapFilter = LdapFilter.Replace("(!userAccountControl:1.2.840.113556.1.4.803:=2)", "");
+                    //ObjectFilter = ObjectFilter.Replace("(!userAccountControl:1.2.840.113556.1.4.803:=2)", "");
                 }
                 else if (DisabledOnly == true)
                 {
-                    //LdapFilter = LdapFilter.Replace("(!userAccountControl:1.2.840.113556.1.4.803:=2)", "(userAccountControl:1.2.840.113556.1.4.803:=2)");
+                    //ObjectFilter = ObjectFilter.Replace("(!userAccountControl:1.2.840.113556.1.4.803:=2)", "(userAccountControl:1.2.840.113556.1.4.803:=2)");
 
                 }
                 if (SearchDeleted)
                 {
-                    LdapFilter = LdapFilter.Substring(0, LdapFilter.Length - 1) + "(isDeleted=TRUE)" + ")";
+                    ObjectFilter = ObjectFilter.Substring(0, ObjectFilter.Length - 1) + "(isDeleted=TRUE)" + ")";
                 }
 
                 // Generalized FilterQuery for GeneralSearchTerm
@@ -178,25 +178,25 @@ namespace BLAZAM.ActiveDirectory.Searchers
                 switch (ObjectTypeFilter)
                 {
                     case ActiveDirectoryObjectType.Printer:
-                        LdapFilter = "(&(objectClass=printQueue))";
+                        ObjectFilter = "(&(objectClass=printQueue))";
                         break;
 
                     case ActiveDirectoryObjectType.Group:
-                        LdapFilter = "(&(objectCategory=group)(objectClass=group))";
+                        ObjectFilter = "(&(objectCategory=group)(objectClass=group))";
                         break;
 
                     case ActiveDirectoryObjectType.User:
-                        LdapFilter = "(&(objectCategory=person)(objectClass=user))";
+                        ObjectFilter = "(&(objectCategory=person)(objectClass=user))";
 
 
                         break;
 
                     case ActiveDirectoryObjectType.Contact:
-                        LdapFilter = "(&(objectCategory=person)(objectClass=contact))";
+                        ObjectFilter = "(&(objectCategory=person)(objectClass=contact))";
                         break;
 
                     case ActiveDirectoryObjectType.Computer:
-                        LdapFilter = "(&(objectCategory=computer))";
+                        ObjectFilter = "(&(objectCategory=computer))";
                         if (EnabledOnly == true)
                         {
                             //LdapFilter = "(&(objectCategory=computer)(!userAccountControl:1.2.840.113556.1.4.803:=2))";
@@ -205,12 +205,12 @@ namespace BLAZAM.ActiveDirectory.Searchers
                         break;
 
                     case ActiveDirectoryObjectType.BitLocker:
-                        LdapFilter = "(&(objectCategory=msFVE-RecoveryInformation))";
+                        ObjectFilter = "(&(objectCategory=msFVE-RecoveryInformation))";
                         break;
 
                     case ActiveDirectoryObjectType.OU:
                         // searcher.VirtualListView = null;
-                        LdapFilter = "(&(objectCategory=organizationalUnit))";
+                        ObjectFilter = "(&(objectCategory=organizationalUnit))";
                         break;
 
                 }
@@ -397,19 +397,21 @@ namespace BLAZAM.ActiveDirectory.Searchers
 
                 if (cancellationToken?.IsCancellationRequested == true)
                 {
+                    SearchCompleted();
                     return new();
                 }
-
+                
                 // Construct a search request for the specific entry and attribute
                 SearchRequest searchRequest = new SearchRequest(
                     SearchRoot.DN, // The DN of the search base
-                    LdapFilter, // A filter 
+                    "", // A filter 
                     SearchScope,
                     "distinguishedName"        // Specify only the attribute you want
                 );
                 PrepareSearcher(searchRequest);
                 if (cancellationToken?.IsCancellationRequested == true)
                 {
+                    SearchCompleted();
                     return new();
                 }
 
@@ -417,28 +419,14 @@ namespace BLAZAM.ActiveDirectory.Searchers
                 {
                     if (connection == null)
                     {
+                        SearchCompleted();
                         return new List<TInterface>();
                     }
                     PerformSearch<TObject, TInterface>(connection, searchRequest, PageSize);
 
                 }
-                if (cancellationToken?.IsCancellationRequested == true)
-                {
-                    return new();
-                }
-
-                SearchState = SearchState.Completed;
-
-
-
-                if (cancellationToken?.IsCancellationRequested == true)
-                {
-                    return new();
-                }
-
-                OnSearchCompleted?.Invoke();
-                stopwatch.Stop();
-
+               
+                SearchCompleted();
 
                 return Results.Cast<TInterface>().ToList();
 
@@ -465,6 +453,14 @@ namespace BLAZAM.ActiveDirectory.Searchers
             return new List<TInterface>();
 
 
+        }
+
+        private void SearchCompleted()
+        {
+            SearchState = SearchState.Completed;
+            stopwatch.Stop();
+
+            OnSearchCompleted?.Invoke();
         }
 
         private void InitializeSearch()
@@ -545,8 +541,8 @@ namespace BLAZAM.ActiveDirectory.Searchers
 
 
             searcher.SizeLimit = MaxResults;
-            LdapFilter = LdapFilter?.Substring(0, LdapFilter.Length - 1) + FilterQuery + ")";
-            searcher.Filter = LdapFilter;
+            ObjectFilter = ObjectFilter?.Substring(0, ObjectFilter.Length - 1) + FilterQuery + ")";
+            searcher.Filter = ObjectFilter;
         }
         /// <summary>
         /// Cancels the current search if still running

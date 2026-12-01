@@ -62,9 +62,9 @@ namespace BLAZAM.Gui.UI
             if(firstRender)
             {
                 LoadingData = true;
-
-                _showRequestButton = ((await Context.GlobalPermissionSettings.FirstOrDefaultAsync())?.AllowActionAccessRequest == true || (await Context.GlobalPermissionSettings.FirstOrDefaultAsync())?.AllowFieldAccessRequest == true)
-                && (await Context.GlobalPermissionRequestActions.CountAsync() > 0 || await Context.GlobalPermissionRequestFields.CountAsync() > 0);
+                using var context = await DbFactory.CreateDbContextAsync();
+                _showRequestButton = ((await context.GlobalPermissionSettings.FirstOrDefaultAsync())?.AllowActionAccessRequest == true || (await context.GlobalPermissionSettings.FirstOrDefaultAsync())?.AllowFieldAccessRequest == true)
+                && (await context.GlobalPermissionRequestActions.CountAsync() > 0 || await context.GlobalPermissionRequestFields.CountAsync() > 0);
                 LoadingData = false;
             }
            
