@@ -170,7 +170,7 @@ namespace BLAZAM
                     }
 
                     // Resolve your scoped DbContext from the current HTTP request
-                    var db = await context.RequestServices.GetRequiredService<IAppDatabaseFactory>().CreateDbContextAsync();
+                    using var db = await context.RequestServices.GetRequiredService<IAppDatabaseFactory>().CreateDbContextAsync();
                     var culture = await db.UserSettings
                         .AsNoTracking()
                         .Where(u => u.UserGUID == userId) // Match your user ID property/type
