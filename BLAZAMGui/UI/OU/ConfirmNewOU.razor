@@ -7,16 +7,22 @@
 @if (OU != null)
 {
     <MudCard>
-            @OU.ADSPath
-        
+        @OU.ADSPath
+
     </MudCard>
     <MudButton Color=Color.Success OnClick="CommitChanges">@AppLocalization[Lang.Create]</MudButton>
 }
-<LoadingData Loading="LoadingData"/>
+<LoadingData Loading="LoadingData" />
 @code {
 
     [Parameter]
     public EventCallback<IADOrganizationalUnit> Confirmed { get; set; }
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        LoadingData = false;
+    }
 
     [Parameter]
     public IADOrganizationalUnit OU { get; set; }
