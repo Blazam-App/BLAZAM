@@ -52,6 +52,7 @@ namespace BLAZAM.Jobs
         /// If true, the job will stop of first error, and cancel all remaining steps
         /// </summary>
         bool StopOnFailedStep { get; set; }
+        ThreadPriority ThreadPriority { get; set; }
 
 
 
