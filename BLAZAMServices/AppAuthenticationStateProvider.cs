@@ -69,7 +69,8 @@ namespace BLAZAM.Services
             this._duoClientProvider = dcp;
             this._audit = audit;
         }
-
+        
+        public const string DemoSid = "2";
         private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly IDuoClientProvider _duoClientProvider;
         private readonly WebUserAuditLogger _audit;
@@ -106,6 +107,7 @@ namespace BLAZAM.Services
                     }
                     context.ShouldRenew = context.Request.Path.StartsWithSegments("/api/auth/keepAlive");
                 };
+                options.AccessDeniedPath = "/403";
                 options.LoginPath = new PathString("/login");
                 options.LogoutPath = new PathString("/logout");
                 if (DatabaseCache.AuthenticationSettings?.SessionTimeout != null)
@@ -156,7 +158,7 @@ namespace BLAZAM.Services
         {
             List<Claim> claims =
             [
-                new Claim(ClaimTypes.Sid, "2"),
+                new Claim(ClaimTypes.Sid, DemoSid),
                 new Claim(ClaimTypes.Name, "Demo"),
                 new Claim(ClaimTypes.WindowsAccountName, "Demo"),
                 new Claim(ClaimTypes.Actor, "2")
