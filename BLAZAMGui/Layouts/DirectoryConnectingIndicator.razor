@@ -15,7 +15,16 @@
     protected override void OnInitialized()
     {
         base.OnInitialized();
-        Monitor.OnDirectoryConnectionChanged += ((state) => InvokeAsync(StateHasChanged));
+        Monitor.OnDirectoryConnectionChanged +=Refresh;
 
+    }
+    private void Refresh(ServiceConnectionState state)
+    {
+        InvokeStateHasChanged(); 
+    }
+    public override void Dispose()
+    {
+        base.Dispose(); 
+        Monitor.OnDirectoryConnectionChanged -= Refresh;
     }
 }

@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Components.Routing;
 
 namespace BLAZAM.Gui.Layouts
 {
-    public partial class AppUserPageTracker
+    public partial class AppUserPageTracker:ComponentBase,IDisposable
     {
         private string _lastUri;
         protected override void OnInitialized()
@@ -11,7 +11,10 @@ namespace BLAZAM.Gui.Layouts
             base.OnInitialized();
             Nav.LocationChanged += TrackNavigation;
         }
-
+        public void Dispose()
+        {
+            Nav.LocationChanged -= TrackNavigation;
+        }
         private void TrackNavigation(object? sender, LocationChangedEventArgs e)
         {
             try

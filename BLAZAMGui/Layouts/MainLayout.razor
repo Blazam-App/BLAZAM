@@ -3,7 +3,7 @@
 @using BLAZAM.Gui.Navs
 @using BLAZAM.Gui.UI.Notifications
 @inherits LayoutComponentBase
-
+@implements IDisposable
 @inject AppNavManager Nav
 @inject IActiveDirectoryContext directory
 @inject IApplicationUserStateService UserStateService
@@ -77,11 +77,11 @@
 
                         <NavMenu SelectedEntryChanged=GotoEntry
                                  BrowseExpandedChanged="@(async (value) =>
-                                                                     {
-                                                                         BrowseExpanded = value;
-                                                                         await Task.Delay(100);
-                                                                         await InvokeAsync(StateHasChanged);
-                                                                     })" />
+                                                                                                             {
+                                                                                                                 BrowseExpanded = value;
+                                                                                                                 await Task.Delay(100);
+                                                                                                                 await InvokeAsync(StateHasChanged);
+                                                                                                             })" />
                         @if (ApplicationInfo.InDebugMode)
                         {
                             <AuthorizeView Roles="@UserRoles.SuperAdmin">
@@ -216,17 +216,32 @@
         Header = (setHeader);
         if (Header != null)
 
-            Header.OnRefreshRequested += (async () => { await InvokeAsync(StateHasChanged); });
+            Header.OnRefreshRequested += Refresh;
 
 
         InvokeAsync(StateHasChanged);
+    }
+    private void Refresh()
+    {
+        InvokeAsync(StateHasChanged);
+    }
+    public void Dispose()
+    {
+        if (Header != null)
+        {
+            Header.OnRefreshRequested -= Refresh;
+        }
+        if (SubHeader != null)
+        {
+            SubHeader.OnRefreshRequested -= Refresh;
+        }
     }
     SetSubHeader? SubHeader;
     public void SetSubHeader(SetSubHeader? setSubHeader)
     {
         SubHeader = (setSubHeader);
         if (SubHeader != null)
-            SubHeader.OnRefreshRequested += (async () => { await InvokeAsync(StateHasChanged); });
+            SubHeader.OnRefreshRequested += Refresh;
 
         InvokeAsync(StateHasChanged);
     }
