@@ -14,7 +14,7 @@
             <PropertyColumn Title="@AppLocalization[Lang.User]" Property="x=>x.User" />
             <PropertyColumn Title="@AppLocalization[Lang.Start_Time]" Property="x=>x.StartTime" />
             <PropertyColumn Title="@AppLocalization[Lang.Steps]" Property="x=>x.Steps.Count" />
-            <PropertyColumn Title="@AppLocalization[Lang.Progress]" Property="x=>x.Progress" />
+            <PropertyColumn Title="@AppLocalization[Lang.Progress]" Property="x=>x.Progress.Value.Round(0)" />
                 <TemplateColumn Title="@AppLocalization[Lang.Result]">
                     <CellTemplate>
                         <MudElement>@(context.Item.Result==JobResult.Passed?AppLocalization[Lang.No_errors]:context.Item.Result.ToString())</MudElement>

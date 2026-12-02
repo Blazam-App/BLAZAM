@@ -105,10 +105,9 @@
                     }
                     @if (action.GroupGuids.Count > 0)
                     {
-                        <MudTextField T="string"
-                                      ReadOnly="true"
-                                      Label="@AppLocalization[Lang.Group]"
-                                      Value=@action.GroupGuids.FirstOrDefault()?.GroupGuid.ToString() />
+                        <DirectoryEntryNameField ReadOnly="true"
+                                                 Label="@AppLocalization[Lang.Group]" 
+                                                 Identifier="@action.GroupGuids.FirstOrDefault()?.GroupGuid.ToString()" />
                         <MudTextField T="string"
                                       ReadOnly="true"
                                       Label="@AppLocalization[Lang.Assign]"
@@ -127,7 +126,7 @@
                            OnClick="@(()=>{_matchedPopoverOpen = !_matchedPopoverOpen;})">
                     Matches: @filteredEntries.Count
                 </MudButton>
-                @if (_loadingFilteredEntries)
+                @if (_loadingFilteredEntries||_ruleRunning)
                 {
                     <MudProgressCircular Indeterminate=true
                                          Size="Size.Small"
@@ -335,12 +334,9 @@
             await InvokeStateHasChangedAsync();
             return;
         }
-        job.OnProgressUpdated += (progress) =>
-        {
-            LoadFilteredEntries();
-        };
+        
         await job.WaitAsync();
-
+        LoadFilteredEntries();
         _ruleRunning = false;
         await InvokeStateHasChangedAsync();
         ReloadRule();

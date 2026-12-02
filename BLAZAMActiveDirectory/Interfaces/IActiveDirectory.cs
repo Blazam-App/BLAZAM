@@ -96,7 +96,7 @@ namespace BLAZAM.ActiveDirectory.Interfaces
         AuthType AuthType { get; }
         string DomainSid { get; }
         List<string> UpnSuffixes { get; }
-
+   
         /// <summary>
         /// Searches for an Active Directory object by it's SID
         /// </summary>
@@ -189,7 +189,7 @@ namespace BLAZAM.ActiveDirectory.Interfaces
         /// </summary>
         /// <param name="dn">The DN to search for</param>
         /// <returns>The matching entry, otherwise null</returns>
-        IDirectoryEntryAdapter? GetDirectoryEntryByDN(string? dn);
+        IDirectoryEntryAdapter? FindGlobalEntryByDn(string? dn);
         Task CancelCheckConnection();
         AppLdapConnection GetConnection(string? serverHostname = null);
         Task<AppLdapConnection> GetConnectionAsync();

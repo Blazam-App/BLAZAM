@@ -11,6 +11,7 @@ namespace BLAZAM.Session
             identity.AddClaim(new Claim(ClaimTypes.WindowsAccountName, "Blazam"));
             this.User = new System.Security.Claims.ClaimsPrincipal();
             this.User.AddIdentity(identity);
+            this.UserType = AuditActorType.System;
         }
     }
 }

@@ -928,7 +928,7 @@ namespace BLAZAM.ActiveDirectory
             }.Search().FirstOrDefault();
         }
 
-        public IDirectoryEntryAdapter? GetDirectoryEntryByDN(string? dn)
+        public IDirectoryEntryAdapter? FindGlobalEntryByDn(string? dn)
         {
             if (dn == null)
             {
