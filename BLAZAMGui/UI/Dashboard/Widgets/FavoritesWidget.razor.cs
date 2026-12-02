@@ -25,7 +25,7 @@ namespace BLAZAM.Gui.UI.Dashboard.Widgets
                 var favorites = new List<IDirectoryEntryAdapter>();
                 foreach (var entry in CurrentUser.State.Preferences.FavoriteEntries)
                 {
-                    IDirectoryEntryAdapter match = Directory.GetDirectoryEntryByDN(entry.DN);
+                    IDirectoryEntryAdapter match = Directory.FindGlobalEntryByDn(entry.DN);
                     if (match != null && match.CanRead)
                     {
                         favorites.Add(match);

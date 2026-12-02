@@ -109,14 +109,14 @@ namespace BLAZAM.ActiveDirectory.Searchers
             }.Search<ADGroup, IADGroup>().FirstOrDefault();
 
         }
-
-        /// <summary>
-        /// Find all matching groups by Distinguished Name fragments.
-        /// This is not always an exact match search. For exact match, be sure
-        /// to use the entire group's Distinguished Name including the CN=
-        /// </summary>
-        /// <param name="list">A list of Distinguished Name fragments</param>
-        /// <returns>All groups with any of the distinguished name fragments in their own distinguished name</returns>
+        public List<IADGroup> FindGroupsByDN(string? list)
+        {
+            if (list.IsNullOrWhiteSpace())
+            {
+                return [];
+            }
+            return FindGroupsByDN([list]);
+        }
         public List<IADGroup> FindGroupsByDN(List<string>? list)
         {
 

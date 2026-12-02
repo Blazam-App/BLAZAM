@@ -60,10 +60,25 @@
                                               Value=@andFilter.Operator.ToString() />
                                 @if (!andFilter.Value.IsNullOrEmpty())
                                 {
-                                    <MudTextField T="string"
-                                                  ReadOnly="true"
-                                                  Label="@AppLocalization[Lang.Value]"
-                                                  Value=@andFilter.Value?.ToString() />
+                                    if (andFilter.CurrentField.Equals(ActiveDirectoryFields.MemberOf))
+                                    {
+                                        <DirectoryEntryNameField ReadOnly="true"
+                                                                 Label="@AppLocalization[Lang.Group]"
+                                                                 Identifier="@andFilter.Value" />
+                                    }
+                                    else if (andFilter.CurrentField.Equals(ActiveDirectoryFields.OU))
+                                    {
+                                        <DirectoryEntryNameField ReadOnly="true"
+                                                                 Label="@AppLocalization[Lang.OU]"
+                                                                 Identifier="@andFilter.Value" />
+                                    }
+                                    else
+                                    {
+                                        <MudTextField T="string"
+                                                      ReadOnly="true"
+                                                      Label="@AppLocalization[Lang.Value]"
+                                                      Value=@andFilter.Value?.ToString() />
+                                    }
                                 }
                                 @if (andFilter.TimeFrame != null)
                                 {
@@ -92,7 +107,7 @@ else
 
 
 
-@code{
+@code {
     [Parameter]
     public AutomationRule Rule { get; set; }
 }

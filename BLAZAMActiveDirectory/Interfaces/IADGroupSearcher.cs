@@ -42,6 +42,8 @@
         /// <returns>A list of matching groups</returns>
         List<IADGroup> FindGroupsByDN(List<string>? list);
 
+        List<IADGroup> FindGroupsByDN(string? list);
+
         /// <summary>
         /// Gets all direct members (users and groups) of a group
         /// </summary>

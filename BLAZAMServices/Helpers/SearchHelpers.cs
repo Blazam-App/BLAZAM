@@ -61,22 +61,38 @@ namespace BLAZAM.Helpers
             {
                 search.ObjectTypeFilter = searchObjectType;
             }
-            search.AddAndFilters(filter);
+            search.AddAndFilters(filter, directory);
             var rawResults = search.Search();
             matchedEntries.AddRange(rawResults.Where(e => e.CanRead));
             return true;
         }
 
-        private static void AddAndFilters(this ADSearch search, AutomationRuleOrFilter filter)
+        private static void AddAndFilters(this ADSearch search, AutomationRuleOrFilter filter, IActiveDirectoryContext directory)
         {
             foreach (var andFilter in filter.AndFilters)
             {
-                if (andFilter.Field?.Equals(ActiveDirectoryFields.Enabled) == false
-                    && andFilter.Field?.Equals(ActiveDirectoryFields.OU) == false)
+                if (andFilter.CurrentField?.Equals(ActiveDirectoryFields.Enabled) == true
+                    || andFilter.CurrentField?.Equals(ActiveDirectoryFields.OU) == true)
                 {
-                    AddAndFilterSearchField(search, andFilter);
+                    continue;
                 }
+                if (andFilter.CurrentField?.Equals(ActiveDirectoryFields.MemberOf) == true)
+                {
+                    try
+                    {
+                        var guid = new Guid(andFilter.Value);
+                        andFilter.Value = directory.FindGlobalEntryByGuid(guid)?.DN;
+                    }
+                    catch
+                    {
+                        andFilter.Value = directory.FindGlobalEntryByDn(andFilter.Value)?.DN;
+                    }
+                }
+
+                AddAndFilterSearchField(search, andFilter);
+
             }
+
         }
 
 
