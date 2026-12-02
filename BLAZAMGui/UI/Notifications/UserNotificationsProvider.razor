@@ -1,18 +1,16 @@
 @inherits DatabaseComponentBase
-@{
-    var notifs = Notifications.Where(n => !n.IsRead);
-}
+
 <MudBadge Color=Color.Error
-          Visible="@(notifs.Any())"
+          Visible="@(_unreadCount>0)"
           Overlap=true
           BadgeClass="badge-repos cursor-pointer"
-          Content="@Notifications.Count(n=>!n.IsRead)"
+          Content="@_unreadCount"
           OnClick="@ToggleNotifications">
     <AppIconButton Size="Size.Large"
                    Tooltip="@AppLocalization[Lang.Notifications]"
                    OnClick="@ToggleNotifications"
-                   Icon="@(notifs.Any()?Icons.Material.Filled.NotificationImportant:Icons.Material.Filled.Notifications)"
-                   Color="@(notifs.Any()?Color.Warning:Color.Info)" />
+                   Icon="@(_unreadCount>0?Icons.Material.Filled.NotificationImportant:Icons.Material.Filled.Notifications)"
+                   Color="@(_unreadCount>0?Color.Warning:Color.Info)" />
 </MudBadge>
 
 
@@ -20,7 +18,7 @@
 
     [CascadingParameter]
     public MainLayout mainLayout { get; set; }
-    IList<UserNotification> Notifications = new List<UserNotification>();
+    int _unreadCount;
     private IApplicationUserState UserState;
     protected override async Task OnInitializedAsync()
     {
@@ -33,7 +31,7 @@
         if (UserState != null)
         {
             UserState.OnSettingsChanged.EventHandler += LoadNotificaions;
-            Notifications = await Context.UserNotifications.Where(un => un.User.Id == UserState.Id && !un.IsRead).ToListAsync();
+            await LoadNotificationsAsync();
 
         }
         NotificationPublisher.OnNotificationPublished.EventHandler += NotificationPublished;
@@ -46,7 +44,6 @@
     public override void Dispose()
     {
         base.Dispose();
-        Notifications = [];
         if (UserState != null)
         {
             UserState.OnSettingsChanged.EventHandler -= LoadNotificaions;
@@ -74,8 +71,7 @@
     private async Task LoadNotificationsAsync()
     {
         using var context = await DbFactory.CreateDbContextAsync();
-
-        Notifications = await context.UserNotifications.Where(un => un.User.Id == UserState.Id && !un.IsRead).ToListAsync();
+        _unreadCount = await context.UserNotifications.Where(un => un.User.Id == UserState.Id && !un.IsRead).CountAsync();
 
         await InvokeStateHasChangedAsync();
     }

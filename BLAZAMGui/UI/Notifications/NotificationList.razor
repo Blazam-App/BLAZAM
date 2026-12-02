@@ -79,6 +79,7 @@
             UserState.OnSettingsChanged.EventHandler -= RetrieveMessagesAsync;
 
         }
+        messages.Clear();
         NotificationPublisher.OnNotificationPublished.EventHandler -= RetrieveMessagesAsync;
         NotificationPublisher.OnNotificationDeleted.EventHandler -= RetrieveMessagesAsync;
     }
@@ -95,6 +96,7 @@
             .Where(un => un.User.Id == UserState.Id)
             //.Include(un=>un.User)
             .OrderByDescending(un => un.Notification.Created)
+            .Take(150)
             .ToListAsync();
             LoadingData = false;
         });
