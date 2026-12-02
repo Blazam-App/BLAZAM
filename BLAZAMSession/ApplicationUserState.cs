@@ -388,7 +388,7 @@ namespace BLAZAM.Session
                 return !IsSuperAdmin && PermissionMappings != null && PermissionMappings.Count == 1 && PermissionMappings[0].Id == -1;
             }
         }
-
+        public AuditActorType UserType = AuditActorType.User;
         public string? Username => User?.Claims.FirstOrDefault(c => c.Type == ClaimTypes.WindowsAccountName)?.Value;
 
         public bool IsAuthenticated => User?.Identity?.IsAuthenticated == true;
@@ -414,6 +414,7 @@ namespace BLAZAM.Session
             get => new AuditLogActor
             {
                 Actor = Username,
+                ActorType = UserType,
                 SessionId = SessionId,
                 Impersonator = Impersonator?.Claims.FirstOrDefault(c => c.Type == ClaimTypes.WindowsAccountName)?.Value,
                 IPAddress = IPAddress,
