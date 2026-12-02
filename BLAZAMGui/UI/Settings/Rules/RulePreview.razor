@@ -105,10 +105,9 @@
                     }
                     @if (action.GroupGuids.Count > 0)
                     {
-                        <MudTextField T="string"
-                                      ReadOnly="true"
-                                      Label="@AppLocalization[Lang.Group]"
-                                      Value=@action.GroupGuids.FirstOrDefault()?.GroupGuid.ToString() />
+                        <DirectoryEntryNameField ReadOnly="true"
+                                                 Label="@AppLocalization[Lang.Group]" 
+                                                 Identifier="@action.GroupGuids.FirstOrDefault()?.GroupGuid.ToString()" />
                         <MudTextField T="string"
                                       ReadOnly="true"
                                       Label="@AppLocalization[Lang.Assign]"
