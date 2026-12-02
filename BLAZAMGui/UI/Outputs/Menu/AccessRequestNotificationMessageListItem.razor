@@ -215,7 +215,7 @@ else if (Notification.Notification.Action == null)
 
             if (Notification.Notification.TargetDN != null)
             {
-                var dirEntry = Directory.GetDirectoryEntryByDN(Notification.Notification.TargetDN);
+                var dirEntry = Directory.FindGlobalEntryByDn(Notification.Notification.TargetDN);
                 if (dirEntry != null)
                 {
                     _target = dirEntry;

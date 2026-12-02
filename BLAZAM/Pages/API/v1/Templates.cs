@@ -164,7 +164,7 @@ namespace BLAZAM.Pages.API.v1
                 }
 
 
-                newUser = (IADUser)Directory.GetDirectoryEntryByDN(newUser.DN);
+                newUser = (IADUser)Directory.FindGlobalEntryByDn(newUser.DN);
 
                 await AuditAndNotify(newUserDetails, template, newUser, password);
 
