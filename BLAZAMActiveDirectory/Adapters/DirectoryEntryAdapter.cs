@@ -974,7 +974,7 @@ namespace BLAZAM.ActiveDirectory.Adapters
 
                     var auditStep = new JobStep("Audit Creation", (step) =>
                     {
-                        var entry = (IADUser?)Directory.GetDirectoryEntryByDN(DN)!;
+                        var entry = (IADUser?)Directory.FindGlobalEntryByDn(DN)!;
                         ActiveDirectoryEvents.DirectoryEntryEvent.Invoke(new()
                         {
                             EventType = ApplicationEventType.Create,

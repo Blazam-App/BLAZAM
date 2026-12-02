@@ -163,11 +163,11 @@ else
 
                 if (result.FailedSteps.Count == 0)
                 {
-                    Contact = (IADContact?)Directory.GetDirectoryEntryByDN(Contact.DN)!;
+                    Contact = (IADContact?)Directory.FindGlobalEntryByDn(Contact.DN)!;
                     SnackBarService.Success(AppHelpLocalization[HelpLang.Created, AppLocalization[Lang.Contact]]);
                     Confirmed = true;
                     await OnConfirmed.InvokeAsync();
-                    Contact = (IADContact?)Directory.GetDirectoryEntryByDN(Contact.DN)!;
+                    Contact = (IADContact?)Directory.FindGlobalEntryByDn(Contact.DN)!;
                 }
 
             }
@@ -193,7 +193,7 @@ else
 
                 if (result.FailedSteps.Count == 0)
                 {
-                    User = (IADUser?)Directory.GetDirectoryEntryByDN(User.DN)!;
+                    User = (IADUser?)Directory.FindGlobalEntryByDn(User.DN)!;
                     User.NewPassword = _userPassword;
                     SnackBarService.Success(AppHelpLocalization[HelpLang.Created, AppLocalization[Lang.User]]);
                     Confirmed = true;

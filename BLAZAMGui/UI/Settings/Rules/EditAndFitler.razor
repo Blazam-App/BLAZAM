@@ -17,6 +17,7 @@
                
                 <MudAutocomplete T="IActiveDirectoryField"
                                  CoerceText="true"
+                                 MaxItems="100"
                                  Label="@AppLocalization[Lang.Field]"
                                  SearchFunc="@(SearchFields)"
                                  @bind-Value="Filter.CurrentField" />
@@ -47,7 +48,6 @@
                     }
                     <ADAutoComplete SearchObjectType="ActiveDirectoryObjectType.Group"
                                     MinCharacters="1"
-                                    MaxResults="500"
                                     SelectedResult="group"
                                     SelectedResultChanged="GroupSelected" />
                     <MudSwitch @bind-Value=Filter.Data
@@ -119,7 +119,30 @@
             using var directory = DirectoryFactory.CreateActiveDirectoryContext();
             if (!Filter.Value.IsNullOrEmpty())
             {
-                ou = await directory.OUs.FindOuByDNAsync(Filter.Value);
+                try {
+                    var guid = new Guid(Filter.Value);
+                    ou = (IADOrganizationalUnit)directory.FindGlobalEntryByGuid(Filter.Value);
+                } catch {
+                    ou = await directory.OUs.FindOuByDNAsync(Filter.Value);
+                }
+            }
+
+        }
+        if (Filter.Field?.Id == ActiveDirectoryFields.MemberOf.Id)
+        {
+            LoadingData = true;
+            using var directory = DirectoryFactory.CreateActiveDirectoryContext();
+            if (!Filter.Value.IsNullOrEmpty())
+            {
+                try{
+                    var guid = new Guid(Filter.Value);
+                     group = (IADGroup?) directory.FindGlobalEntryByGuid(Filter.Value);
+
+                }
+                catch
+                {
+                        group = directory.Groups.FindGroupsByDN(Filter.Value).FirstOrDefault();
+                }
             }
 
         }
@@ -133,7 +156,7 @@
     {
         if (newOu != null)
         {
-            Filter.Value = newOu.DN;
+            Filter.Value = newOu.Guid.ToString();
             ou = newOu as IADOrganizationalUnit;
         }
         else
@@ -147,7 +170,7 @@
     {
         if (newGroup != null)
         {
-            Filter.Value = newGroup.DN;
+            Filter.Value = newGroup.Guid.ToString();
             group = newGroup as IADGroup;
         }
         else

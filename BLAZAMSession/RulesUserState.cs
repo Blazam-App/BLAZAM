@@ -13,6 +13,7 @@ namespace BLAZAM.Session
             identity.AddClaim(new Claim(ClaimTypes.WindowsAccountName, username));
             this.User = new ClaimsPrincipal();
             this.User.AddIdentity(identity);
+            this.UserType = AuditActorType.Rule;
             this.PermissionDelegates.Add(new()
             {
                 DelegateName = "Rules",

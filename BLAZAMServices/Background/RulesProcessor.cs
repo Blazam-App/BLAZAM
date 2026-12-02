@@ -121,7 +121,7 @@ namespace BLAZAM.Services.Background
         private async void ProcessDirectoryEntryChanged(object? sender, DirectoryEntryChangedEventArgs args)
         {
 
-            if (sender != null && sender.Equals(this))
+            if (args.Actor.ActorType == AuditActorType.Rule)
             {
                 return;
             }
