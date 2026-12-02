@@ -43,6 +43,8 @@ namespace BLAZAM.Pages.Api
                 .Include(n => n.Notification)
                 .Where(n => n.User.Id == _currentUser.Id && !n.IsRead)
                 .OrderByDescending(n => n.Notification.Created)
+                .Take(10)
+                .AsNoTracking()
                 .ToListAsync();
 
 

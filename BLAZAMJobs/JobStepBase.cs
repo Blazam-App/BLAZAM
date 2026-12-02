@@ -74,7 +74,7 @@ namespace BLAZAM.Jobs
         /// <summary>
         /// Gets or sets the thread priority for the job and its steps when run asynchronously.
         /// </summary>
-        public System.Threading.ThreadPriority ThreadPriority { get; set; } = System.Threading.ThreadPriority.Normal;
+        public ThreadPriority ThreadPriority { get; set; } = ThreadPriority.Normal;
 
         internal virtual async Task<bool> RunStepAsync()
         {

@@ -29,7 +29,17 @@
     protected override void OnInitialized()
     {
         base.OnInitialized();
-        JobMonitor.OnUpdate += async () => { await InvokeStateHasChangedAsync(); };
+        JobMonitor.OnUpdate += Refresh;
+    }
+    public override void Dispose()
+    {
+        base.Dispose();
+        JobMonitor.OnUpdate -= Refresh;
+
+    }
+    protected async void Refresh()
+    {
+        await InvokeStateHasChangedAsync();
     }
     private void ShowJobDetails(DataGridRowClickEventArgs<IJob> rowClickEventArgs)
     {
