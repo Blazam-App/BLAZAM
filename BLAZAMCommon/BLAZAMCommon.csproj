@@ -40,11 +40,12 @@
 	  <PackageReference Include="Microting.EntityFrameworkCore.MySql" />
 	  <PackageReference Include="MudBlazor" />
 	  <PackageReference Include="MudBlazor.Markdown" />
+	  <PackageReference Include="NetVips" />
+	  <PackageReference Include="NetVips.Native" />
 	  <PackageReference Include="Newtonsoft.Json" />
 	  <PackageReference Include="Serilog" />
 	  <PackageReference Include="Serilog.AspNetCore" />
 	  <PackageReference Include="Serilog.Extensions.Logging" />
-	  <PackageReference Include="SixLabors.ImageSharp" />
 	  <PackageReference Include="System.DirectoryServices" />
 	  <PackageReference Include="System.DirectoryServices.AccountManagement" />
 	  <PackageReference Include="System.DirectoryServices.Protocols" />
