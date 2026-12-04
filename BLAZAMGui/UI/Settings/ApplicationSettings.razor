@@ -69,12 +69,15 @@
                 }
             </MudContainer>
             <MudFileUpload T="IBrowserFile" FilesChanged="LoadIcon" Accept="image/*">
-                    <MudButton HtmlTag="label"
-                               Variant="Variant.Filled"
+               <CustomContent> 
+                    <MudButton Variant="Variant.Filled"
                                Color="Color.Primary"
+                               OnClick="@context.OpenFilePickerAsync"
                                StartIcon="@Icons.Material.Filled.CloudUpload">
                         @AppLocalization[Lang.Upload_Icon]
                     </MudButton>
+                </CustomContent>
+                <SelectedTemplate />
             </MudFileUpload>
             <MudAlert Severity="Severity.Info">@AppLocalization["Changes may take up to 24 hrs to take effect"]</MudAlert>
         </SettingsField>
