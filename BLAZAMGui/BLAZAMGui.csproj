@@ -47,7 +47,6 @@
 		<PackageReference Include="PreMailer.Net" />
 		<PackageReference Include="Serilog" />
 		<PackageReference Include="Serilog.Extensions.Logging" />
-		<PackageReference Include="SixLabors.ImageSharp" />
 		<PackageReference Include="System.Diagnostics.PerformanceCounter" />
 		<PackageReference Include="System.DirectoryServices.Protocols" />
 		<PackageReference Include="System.Drawing.Common" />

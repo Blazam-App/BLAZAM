@@ -24,7 +24,6 @@
     <PackageReference Include="PreMailer.Net" />
     <PackageReference Include="Serilog" />
     <PackageReference Include="Serilog.Extensions.Logging" />
-    <PackageReference Include="SixLabors.ImageSharp" />
     <PackageReference Include="System.DirectoryServices.Protocols" />
     <PackageReference Include="System.Management" />
     <PackageReference Include="System.Security.Permissions" />
