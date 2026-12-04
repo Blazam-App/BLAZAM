@@ -5,11 +5,11 @@
 <MudTabs @bind-ActivePanelIndex=_tabIndex>
     <MudTabPanel Text="PFX">
         <MudStack Class="py-5 align-center">
-            <MudFileUpload T="IBrowserFile" FilesChanged="LoadPFX" Accept=".pfx"  >
+            <MudFileUpload T="IBrowserFile" FilesChanged="LoadPFX" Accept=".pfx">
                 <CustomContent>
-                    <MudButton HtmlTag="label"
-                               Variant="Variant.Filled"
+                    <MudButton Variant="Variant.Filled"
                                Color="Color.Primary"
+                               OnClick="@context.OpenFilePickerAsync"
                                StartIcon="@Icons.Material.Filled.CloudUpload">
                         @AppLocalization[Lang.Upload] PFX
                     </MudButton>
@@ -40,9 +40,9 @@
                            FilesChanged="LoadCert"
                            Accept=".pem, .crt">
                 <CustomContent>
-                    <MudButton HtmlTag="label"
-                               Variant="Variant.Filled"
+                    <MudButton Variant="Variant.Filled"
                                Color="Color.Primary"
+                               OnClick="@context.OpenFilePickerAsync"
                                StartIcon="@Icons.Material.Filled.CloudUpload">
                         @AppLocalization[Lang.Upload_Certificate]
                     </MudButton>
@@ -61,9 +61,9 @@
 
             <MudFileUpload T="IBrowserFile" FilesChanged="LoadKey" Accept=".pem, .key">
                 <CustomContent>
-                    <MudButton HtmlTag="label"
-                               Variant="Variant.Filled"
+                    <MudButton Variant="Variant.Filled"
                                Color="Color.Primary"
+                               OnClick="@context.OpenFilePickerAsync"
                                StartIcon="@Icons.Material.Filled.CloudUpload">
                         @AppLocalization[Lang.Upload_Key]
                     </MudButton>

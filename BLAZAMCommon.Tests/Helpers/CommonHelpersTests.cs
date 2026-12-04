@@ -1,7 +1,6 @@
 using BLAZAM.FileSystem;
 using BLAZAM.Helpers; // For CommonHelpers extension methods
-using SixLabors.ImageSharp; // For Image
-using SixLabors.ImageSharp.Formats.Png; // For PngEncoder
+using NetVips;
 using System.Collections;
 using System.Diagnostics.Eventing.Reader; // For EventRecord
 using System.Globalization;
@@ -584,25 +583,21 @@ namespace BLAZAMCommon.Tests.Helpers
 
         private byte[] CreateTestPng(int width, int height)
         {
-            using var image = new Image<SixLabors.ImageSharp.PixelFormats.Rgba32>(width, height);
-            // You can fill the image with a color if needed, but for resizing, a blank one is fine.
-            // image[0,0] = SixLabors.ImageSharp.PixelFormats.Rgba32.ParseHex("FF0000"); // Example: Red pixel
-            using var ms = new MemoryStream();
-            image.Save(ms, new PngEncoder());
-            return ms.ToArray();
+            // Creates a blank 4-channel (RGBA) image, equivalent to new Image<Rgba32>(width, height)
+            using var image = Image.Black(width, height, bands: 4);
+            return image.WriteToBuffer(".png");
         }
-
 
         [Fact]
         public void ResizeRawImage_Portrait_NoCrop_MaintainsAspectRatio()
         {
-            byte[] originalImage = CreateTestPng(50, 100); // Width:50, Height:100
+            byte[] originalImage = CreateTestPng(50, 100); // Width: 50, Height: 100
             int maxDimension = 25; // Target height
 
             var resizedImageBytes = originalImage.ResizeRawImage(maxDimension, cropToSquare: false);
             Assert.NotEmpty(resizedImageBytes);
 
-            using var image = Image.Load(resizedImageBytes);
+            using var image = Image.NewFromBuffer(resizedImageBytes);
 
             Assert.Equal(maxDimension, image.Height);
             Assert.InRange(image.Width, 12, 13); // Original aspect ratio 0.5. New width should be 25 * 0.5 = 12.5
@@ -611,13 +606,13 @@ namespace BLAZAMCommon.Tests.Helpers
         [Fact]
         public void ResizeRawImage_Landscape_NoCrop_MaintainsAspectRatio()
         {
-            byte[] originalImage = CreateTestPng(100, 50); // Width:100, Height:50
+            byte[] originalImage = CreateTestPng(100, 50); // Width: 100, Height: 50
             int maxDimension = 25; // Target width
 
             var resizedImageBytes = originalImage.ResizeRawImage(maxDimension, cropToSquare: false);
             Assert.NotEmpty(resizedImageBytes);
 
-            using var image = Image.Load(resizedImageBytes);
+            using var image = Image.NewFromBuffer(resizedImageBytes);
 
             Assert.Equal(maxDimension, image.Width);
             Assert.InRange(image.Height, 12, 13); // Original aspect ratio 2.0. New height should be 25 / 2.0 = 12.5
@@ -626,13 +621,13 @@ namespace BLAZAMCommon.Tests.Helpers
         [Fact]
         public void ResizeRawImage_Portrait_CropToSquare_ResultsInSquare()
         {
-            byte[] originalImage = CreateTestPng(50, 100); // Width:50, Height:100
+            byte[] originalImage = CreateTestPng(50, 100); // Width: 50, Height: 100
             int maxDimension = 25;
 
             var resizedImageBytes = originalImage.ResizeRawImage(maxDimension, cropToSquare: true);
             Assert.NotEmpty(resizedImageBytes);
 
-            using var image = Image.Load(resizedImageBytes);
+            using var image = Image.NewFromBuffer(resizedImageBytes);
 
             Assert.Equal(maxDimension, image.Width);
             Assert.Equal(maxDimension, image.Height);
@@ -641,16 +636,14 @@ namespace BLAZAMCommon.Tests.Helpers
         [Fact]
         public void ResizeRawImage_Landscape_CropToSquare_ResultsInSquare()
         {
-            byte[] originalImage = CreateTestPng(100, 50); // Width:100, Height:50
+            byte[] originalImage = CreateTestPng(100, 50); // Width: 100, Height: 50
             int maxDimension = 25;
 
             var resizedImageBytes = originalImage.ResizeRawImage(maxDimension, cropToSquare: true);
             Assert.NotEmpty(resizedImageBytes);
 
-            using var image = Image.Load(resizedImageBytes);
-            // Helper: else (width >= height) -> crop(image.Height, image.Height) -> crop(50,50)
-            // Then resize(maxDimension, 0) -> resize(25,0) on the 50x50 image.
-            // This should result in 25x25.
+            using var image = Image.NewFromBuffer(resizedImageBytes);
+
             Assert.Equal(maxDimension, image.Width);
             Assert.Equal(maxDimension, image.Height);
         }
@@ -663,8 +656,9 @@ namespace BLAZAMCommon.Tests.Helpers
 
             var resizedImageBytes = originalImage.ResizeRawImage(maxDimension, cropToSquare: true);
             Assert.NotEmpty(resizedImageBytes);
-            using var image = Image.Load(resizedImageBytes);
-            // Crop(100,100) does nothing. Resize(50,0) makes it 50x50.
+
+            using var image = Image.NewFromBuffer(resizedImageBytes);
+
             Assert.Equal(maxDimension, image.Width);
             Assert.Equal(maxDimension, image.Height);
         }
