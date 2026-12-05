@@ -139,7 +139,7 @@
     public bool MultiSelection { get; set; }
 
     [Parameter]
-    public Func<T, string> ToStringFunc { get; set; }
+    public Func<T, string>? ToStringFunc { get; set; }
 
 
 
@@ -168,24 +168,20 @@
                 int i = 0;
                 foreach (var item in Selected)
                 {
-                    if (!EqualityComparer<T>.Default.Equals(item, default(T)))
+                    if (i > 0)
                     {
-                        if (i > 0)
-                        {
-                            sb.Append(", ");
-                        }
-                        if (ToStringFunc != null)
-                        {
-                            sb.Append(ToStringFunc?.Invoke(item));
-                        }
-                        else
-                        {
-                            sb.Append(item.ToString());
-
-                        }
-                        i++;
+                        sb.Append(", ");
+                    }
+                    if (ToStringFunc != null)
+                    {
+                        sb.Append(ToStringFunc?.Invoke(item));
+                    }
+                    else
+                    {
+                        sb.Append(item?.ToString());
 
                     }
+                    i++;
                 }
             }
             return sb.ToString();

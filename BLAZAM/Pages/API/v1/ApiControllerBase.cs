@@ -133,7 +133,7 @@ namespace BLAZAM.Pages.API.v1
         protected IADGroup? FindGroupByIdentifier(string groupIdentifier)
         {
             var group = (IADGroup?)Directory.FindGlobalEntryBySid(groupIdentifier);
-            group ??= (IADGroup?)Directory.GetDirectoryEntryByDN(groupIdentifier);
+            group ??= (IADGroup?)Directory.FindGlobalEntryByDn(groupIdentifier);
             if (group == null)
             {
                 var matches = Directory.Groups.FindGroupByString(groupIdentifier, true);

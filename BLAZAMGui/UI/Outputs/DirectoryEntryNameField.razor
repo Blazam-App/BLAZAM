@@ -1,0 +1,80 @@
+﻿@inherits AppComponentBase
+<MudTextField T="string"
+              ReadOnly="@ReadOnly"
+              Label="@Label"
+              Value=@DisplayName />
+<LoadingData Loading=LoadingData />
+@code {
+    private IDirectoryEntryAdapter? _entry = null;
+
+    private string? DisplayName
+    {
+        get
+        {
+            if (_entry == null)
+            {
+                return null;
+            }
+            if (_entry is IADContact contact)
+            {
+                return contact.DisplayName;
+            }
+            return _entry.CanonicalName;
+        }
+
+
+    }
+    [Parameter]
+    public bool ReadOnly { get; set; }
+    [Parameter]
+    public string? Label { get; set; }
+    /// <summary>
+    /// A Guid, SID, or DN of an entry
+    /// </summary>
+    [Parameter]
+    public string? Identifier { get; set; }
+
+
+    protected override async Task OnParametersSetAsync()
+    {
+        await base.OnParametersSetAsync();
+        _ = Task.Run(() =>
+        {
+            try
+            {
+                LoadingData = true;
+                try
+                {
+                    var guid = new Guid(Identifier);
+                    _entry = Directory.FindGlobalEntryByGuid(guid);
+
+                }
+                catch
+                {
+                    try
+                    {
+                        var sid = Identifier.ToSidByteArray();
+                        if (sid == null)
+                        {
+                            throw new AppException("Not a SID, moving on to DN check");
+
+                        }
+                        _entry = Directory.FindGlobalEntryBySid(sid);
+
+                    }
+                    catch
+                    {
+                        _entry = Directory.FindGlobalEntryByDn(Identifier);
+
+                    }
+                }
+
+            }
+            finally
+            {
+                LoadingData = false;
+            }
+        });
+
+    }
+}

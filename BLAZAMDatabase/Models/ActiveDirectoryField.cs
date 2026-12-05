@@ -66,13 +66,13 @@ namespace BLAZAM.Database.Models
                 return Id.GetHashCode();
             }
 
-            return FieldName.GetHashCode();
+            return (FieldName + Id).GetHashCode();
         }
 
 
         public override bool Equals(object? obj)
         {
-            if (obj is ActiveDirectoryField other && other.FieldName == FieldName)
+            if (obj is ActiveDirectoryField other && other.FieldName == FieldName && other.Id == Id)
             {
                 return true;
             }

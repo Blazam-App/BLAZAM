@@ -42,10 +42,13 @@
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
     <PackageVersion Include="Microsoft.Playwright.NUnit" Version="1.65.1" />
     <PackageVersion Include="Microsoft.PowerShell.SDK" Version="7.6.9" />
+    <PackageVersion Include="Microting.EntityFrameworkCore.MySql" Version="9.0.8" />
     <PackageVersion Include="Moq" Version="4.21.0" />
     <PackageVersion Include="MudBlazor" Version="9.14.0" />
     <PackageVersion Include="MudBlazor.Markdown" Version="9.12.0" />
     <PackageVersion Include="MudBlazor.ThemeManager" Version="4.0.0" />
+    <PackageVersion Include="NetVips" Version="3.2.0" />
+    <PackageVersion Include="NetVips.Native" Version="8.18.8" />
     <PackageVersion Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageVersion Include="NUnit" Version="5.0.0" />
     <PackageVersion Include="NUnit.Analyzers" Version="4.15.0" />
@@ -59,7 +62,6 @@
     <PackageVersion Include="Serilog.Enrichers.Environment" Version="3.0.1" />
     <PackageVersion Include="Serilog.Extensions.Logging" Version="10.0.0" />
     <PackageVersion Include="Serilog.Sinks.Seq" Version="9.2.0" />
-    <PackageVersion Include="SixLabors.ImageSharp" Version="4.1.4" />
     <PackageVersion Include="Swashbuckle.AspNetCore" Version="11.0.1" />
     <PackageVersion Include="Swashbuckle.AspNetCore.SwaggerUI" Version="11.0.1" />
     <PackageVersion Include="System.Data.SQLite" Version="2.0.4" />

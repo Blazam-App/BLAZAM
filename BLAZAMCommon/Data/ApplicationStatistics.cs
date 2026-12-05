@@ -124,7 +124,7 @@ namespace BLAZAM.Common.Data
             if (_resourceUsageTimer == null)
             {
                 // Poll every 2000ms (2 seconds)
-                _resourceUsageTimer = new Timer((state) => { PollData(); }, null, 0, 2000);
+                _resourceUsageTimer = new Timer((state) => { PollData(); }, null, 0, 5000);
             }
         }
 

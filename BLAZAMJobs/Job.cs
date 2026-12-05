@@ -76,6 +76,7 @@ namespace BLAZAM.Jobs
                     || method?.DeclaringType?.Name.StartsWith("ExecutionContext") == true
                     || method?.DeclaringType?.Name.StartsWith("AsyncTaskMethodBuilder") == true
                     || method?.DeclaringType?.Name.StartsWith("ThreadPoolWorkQueue") == true
+                    || method?.DeclaringType?.Name.StartsWith("UnwrapPromise") == true
                     || method?.DeclaringType?.Name.StartsWith("AwaitTaskContinuation") == true)
                 {
                     continue;
@@ -220,6 +221,10 @@ namespace BLAZAM.Jobs
         private bool ExecuteStep(IJobStep step)
         {
             Result = JobResult.Running;
+            if(step is IJobStepBase jobStep)
+            {
+                jobStep.ThreadPriority = this.ThreadPriority;
+            }
             if (!step.RunStep() && step.Result != JobResult.Cancelled)
             {
                 FailedSteps.Add(step);

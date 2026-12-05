@@ -38,14 +38,13 @@
 		<PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
 		<PackageReference Include="Microsoft.NET.Test.Sdk" />
 		<PackageReference Include="Microsoft.Playwright.NUnit" />
+		<PackageReference Include="Microting.EntityFrameworkCore.MySql" />
 		<PackageReference Include="Moq" />
 		<PackageReference Include="MudBlazor" />
 		<PackageReference Include="Octokit" />
-		<PackageReference Include="Pomelo.EntityFrameworkCore.MySql" />
 		<PackageReference Include="PreMailer.Net" />
 		<PackageReference Include="Serilog" />
 		<PackageReference Include="Serilog.Extensions.Logging" />
-		<PackageReference Include="SixLabors.ImageSharp" />
 		<PackageReference Include="Swashbuckle.AspNetCore" />
 		<PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" />
 		<PackageReference Include="System.Diagnostics.PerformanceCounter" />

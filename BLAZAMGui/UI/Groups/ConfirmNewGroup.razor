@@ -26,6 +26,12 @@
     [Parameter]
     public IADGroup Group { get; set; }
 
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        LoadingData = false;
+    }
+
     async Task CommitChanges()
     {
         if (await MessageService.Confirm(AppHelpLocalization[HelpLang.Confirm_Group_Creation], AppLocalization[Lang.Create_Group]))

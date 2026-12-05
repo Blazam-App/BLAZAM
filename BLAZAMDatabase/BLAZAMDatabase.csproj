@@ -28,12 +28,11 @@
 	  </PackageReference>
 	  <PackageReference Include="Microsoft.Extensions.Configuration.Binder" />
 	  <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+	  <PackageReference Include="Microting.EntityFrameworkCore.MySql" />
 	  <PackageReference Include="MudBlazor" />
 	  <PackageReference Include="MudBlazor.Markdown" />
-	  <PackageReference Include="Pomelo.EntityFrameworkCore.MySql" />
 	  <PackageReference Include="Serilog" />
 	  <PackageReference Include="Serilog.Extensions.Logging" />
-	  <PackageReference Include="SixLabors.ImageSharp" />
 	  <PackageReference Include="Swashbuckle.AspNetCore" />
 	  <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" />
 	  <PackageReference Include="System.Data.SQLite" />

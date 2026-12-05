@@ -99,7 +99,7 @@
         var _creatorAD = Directory.FindGlobalEntryBySid(_creator.UserGUID);
 
         _delegate = await PrepareDelegate(_creator, _creatorAD);
-        _target = Directory.GetDirectoryEntryByDN(Request.Notification.TargetDN)!;
+        _target = Directory.FindGlobalEntryByDn(Request.Notification.TargetDN)!;
         _accessLevel = await PrepareAccessLevel(_target, Request.Notification.Action);
         _permissionMapping = await PreparePermissionMapping(_target, _accessLevel, _delegate, _creator);
 

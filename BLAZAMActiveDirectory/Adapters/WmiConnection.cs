@@ -152,7 +152,7 @@ namespace BLAZAM.ActiveDirectory.Adapters
         {
             get
             {
-                var mo = PerformQuery(_totalMemoryQuery).GetEnumerator();
+                using var mo = PerformQuery(_totalMemoryQuery).GetEnumerator();
                 mo.MoveNext();
 
                 double total = Convert.ToDouble(mo.Current["TotalVisibleMemorySize"]);

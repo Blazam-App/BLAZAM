@@ -1,6 +1,5 @@
-﻿
-@inherits LayoutComponentBase
-
+﻿@inherits LayoutComponentBase
+@implements IDisposable
 @inject IActiveDirectoryContext directory
 @inject IUserDatabaseFactory DbFactory
 @inject ConnMonitor monitor
@@ -199,8 +198,15 @@
     {
         await base.OnInitializedAsync();
 
-        monitor.OnDirectoryConnectionChanged += ((state) => { InvokeAsync(StateHasChanged); });
+        monitor.OnDirectoryConnectionChanged += Refresh;
     }
-
+    private void Refresh(ServiceConnectionState state)
+    {
+        InvokeAsync(StateHasChanged);
+    }
+    public void Dispose()
+    {
+        monitor.OnDirectoryConnectionChanged -= Refresh;
+    }
 }
 

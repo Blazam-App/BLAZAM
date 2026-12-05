@@ -43,12 +43,9 @@
     protected override void OnInitialized()
     {
         base.OnInitialized();
-        Task.Delay(25).ContinueWith((task) => { 
-            LoadStats();
-            _appliedMigrations = [..Context.AppliedMigrations];
-            _pendingMigrations = [..Context.PendingMigrations];
-        });
-      
+
+        LoadStats();
+
 
 
     }
@@ -57,40 +54,71 @@
         Task.Run(() =>
         {
             LoadingData = true;
-            tableDataList = new List<TableData>()
+            try
+            {
+                using var context = DbFactory.CreateDbContext();
+                tableDataList = new List<TableData>()
                 {
-                new TableData { TableName = "AccessLevelFieldMapping", Count = Context.AccessLevelFieldMapping.Count() },
-                new TableData { TableName = "AccessLevelObjectMapping", Count = Context.AccessLevelObjectMapping.Count() },
-                new TableData { TableName = "AccessLevels", Count = Context.AccessLevels.Count() },
-                new TableData { TableName = "ActiveDirectoryFields", Count = Context.ActiveDirectoryFields.Count() },
-                new TableData { TableName = "ActiveDirectoryFieldObjectMappings", Count = Context.ActiveDirectoryFieldObjectMappings.Count() },
-                new TableData { TableName = "ApiTokens", Count = Context.ApiTokens.Count() },
-                new TableData { TableName = "ChatRooms", Count = Context.ChatRooms.Count() },
-                new TableData { TableName = "DirectoryEntryAuditLogs", Count = Context.DirectoryEntryAuditLogs.Count() },
-                new TableData { TableName = "DirectoryTemplateFieldValues", Count = Context.DirectoryTemplateFieldValues.Count() },
-                new TableData { TableName = "DirectoryTemplateGroups", Count = Context.DirectoryTemplateGroups.Count() },
-                new TableData { TableName = "DirectoryTemplates", Count = Context.DirectoryTemplates.Count() },
-                new TableData { TableName = "FieldAccessLevel", Count = Context.FieldAccessLevel.Count() },
-                new TableData { TableName = "LockedOutUsers", Count = Context.LockedOutUsers.Count() },
-                new TableData { TableName = "LogonAuditLog", Count = Context.LogonAuditLog.Count() },
-                new TableData { TableName = "NotificationMessages", Count = Context.NotificationMessages.Count() },
-                new TableData { TableName = "NotificationSubscriptions", Count = Context.NotificationSubscriptions.Count() },
-                new TableData { TableName = "ObjectAccessLevel", Count = Context.ObjectAccessLevel.Count() },
-                new TableData { TableName = "ObjectActionFlag", Count = Context.ObjectActionFlag.Count() },
-                new TableData { TableName = "PermissionDelegate", Count = Context.PermissionDelegate.Count() },
-                new TableData { TableName = "PermissionMap", Count = Context.PermissionMap.Count() },
-                new TableData { TableName = "PermissionsAuditLog", Count = Context.PermissionsAuditLog.Count() },
-                new TableData { TableName = "RequestAuditLog", Count = Context.RequestAuditLog.Count() },
-                new TableData { TableName = "SettingsAuditLog", Count = Context.SettingsAuditLog.Count() },
-                new TableData { TableName = "SystemAuditLog", Count = Context.SystemAuditLog.Count() },
-                new TableData { TableName = "UnreadChatMessages", Count = Context.UnreadChatMessages.Count() },
-                new TableData { TableName = "UserDashboardWidgets", Count = Context.UserDashboardWidgets.Count() },
-                new TableData { TableName = "UserNotifications", Count = Context.UserNotifications.Count() },
-                new TableData { TableName = "UserSettings", Count = Context.UserSettings.Count() },
-                new TableData { TableName = "WebHookAttempts", Count = Context.WebHookAttempts.Count() },
-                new TableData { TableName = "WebHookSubscriptions", Count = Context.WebHookSubscriptions.Count() }
+                    new TableData { TableName = "AccessLevelFieldMapping", Count = context.AccessLevelFieldMapping.Count() },
+                    new TableData { TableName = "AccessLevelObjectMapping", Count = context.AccessLevelObjectMapping.Count() },
+                    new TableData { TableName = "AccessLevels", Count = context.AccessLevels.Count() },
+                    new TableData { TableName = "ActiveDirectoryFieldObjectMappings", Count = context.ActiveDirectoryFieldObjectMappings.Count() },
+                    new TableData { TableName = "ActiveDirectoryFields", Count = context.ActiveDirectoryFields.Count() },
+                    new TableData { TableName = "ActiveDirectorySettings", Count = context.ActiveDirectorySettings.Count() },
+                    new TableData { TableName = "ApiTokens", Count = context.ApiTokens.Count() },
+                    new TableData { TableName = "AppSettings", Count = context.AppSettings.Count() },
+                    new TableData { TableName = "AuthenticationSettings", Count = context.AuthenticationSettings.Count() },
+                    new TableData { TableName = "AutomationRuleActions", Count = context.AutomationRuleActions.Count() },
+                    new TableData { TableName = "AutomationRuleAndFilters", Count = context.AutomationRuleAndFilters.Count() },
+                    new TableData { TableName = "AutomationRuleAuditLog", Count = context.AutomationRuleAuditLog.Count() },
+                    new TableData { TableName = "AutomationRuleFieldValues", Count = context.AutomationRuleFieldValues.Count() },
+                    new TableData { TableName = "AutomationRuleGroupGuids", Count = context.AutomationRuleGroupGuids.Count() },
+                    new TableData { TableName = "AutomationRuleOrFilter", Count = context.AutomationRuleOrFilter.Count() },
+                    new TableData { TableName = "AutomationRules", Count = context.AutomationRules.Count() },
+                    new TableData { TableName = "ChatMessages", Count = context.ChatMessages.Count() },
+                    new TableData { TableName = "ChatRooms", Count = context.ChatRooms.Count() },
+                    new TableData { TableName = "CustomActiveDirectoryFields", Count = context.CustomActiveDirectoryFields.Count() },
+                    new TableData { TableName = "DirectoryEntryAuditLogs", Count = context.DirectoryEntryAuditLogs.Count() },
+                    new TableData { TableName = "DirectoryTemplateFieldValueLists", Count = context.DirectoryTemplateFieldValueLists.Count() },
+                    new TableData { TableName = "DirectoryTemplateFieldValues", Count = context.DirectoryTemplateFieldValues.Count() },
+                    new TableData { TableName = "DirectoryTemplateGroups", Count = context.DirectoryTemplateGroups.Count() },
+                    new TableData { TableName = "DirectoryTemplates", Count = context.DirectoryTemplates.Count() },
+                    new TableData { TableName = "EmailAuditLog", Count = context.EmailAuditLog.Count() },
+                    new TableData { TableName = "EmailSettings", Count = context.EmailSettings.Count() },
+                    new TableData { TableName = "EmailTemplates", Count = context.EmailTemplates.Count() },
+                    new TableData { TableName = "FailedADLogonEvents", Count = context.FailedADLogonEvents.Count() },
+                    new TableData { TableName = "FieldAccessLevel", Count = context.FieldAccessLevel.Count() },
+                    new TableData { TableName = "GlobalAutomationRuleSettings", Count = context.GlobalAutomationRuleSettings.Count() },
+                    new TableData { TableName = "GlobalPermissionRequestActions", Count = context.GlobalPermissionRequestActions.Count() },
+                    new TableData { TableName = "GlobalPermissionRequestFields", Count = context.GlobalPermissionRequestFields.Count() },
+                    new TableData { TableName = "GlobalPermissionSettings", Count = context.GlobalPermissionSettings.Count() },
+                    new TableData { TableName = "LockedOutUsers", Count = context.LockedOutUsers.Count() },
+                    new TableData { TableName = "LogonAuditLog", Count = context.LogonAuditLog.Count() },
+                    new TableData { TableName = "NotificationMessages", Count = context.NotificationMessages.Count() },
+                    new TableData { TableName = "NotificationSubscriptions", Count = context.NotificationSubscriptions.Count() },
+                    new TableData { TableName = "ObjectAccessLevel", Count = context.ObjectAccessLevel.Count() },
+                    new TableData { TableName = "ObjectActionFlag", Count = context.ObjectActionFlag.Count() },
+                    new TableData { TableName = "PermissionDelegate", Count = context.PermissionDelegate.Count() },
+                    new TableData { TableName = "PermissionMap", Count = context.PermissionMap.Count() },
+                    new TableData { TableName = "PermissionsAuditLog", Count = context.PermissionsAuditLog.Count() },
+                    new TableData { TableName = "RequestAuditLog", Count = context.RequestAuditLog.Count() },
+                    new TableData { TableName = "SettingsAuditLog", Count = context.SettingsAuditLog.Count() },
+                    new TableData { TableName = "SystemAuditLog", Count = context.SystemAuditLog.Count() },
+                    new TableData { TableName = "UnreadChatMessages", Count = context.UnreadChatMessages.Count() },
+                    new TableData { TableName = "UserDashboardWidgets", Count = context.UserDashboardWidgets.Count() },
+                    new TableData { TableName = "UserNotifications", Count = context.UserNotifications.Count() },
+                    new TableData { TableName = "UserSettings", Count = context.UserSettings.Count() },
+                    new TableData { TableName = "WebHookAttempts", Count = context.WebHookAttempts.Count() },
+                    new TableData { TableName = "WebHookSubscriptions", Count = context.WebHookSubscriptions.Count() }
                 };
-            LoadingData = false;
+
+                _appliedMigrations = [.. context.AppliedMigrations];
+                _pendingMigrations = [.. context.PendingMigrations];
+            }
+            finally
+            {
+                LoadingData = false;
+            }
         });
 
     }

@@ -1,10 +1,12 @@
 using BLAZAM.Jobs;
 using BLAZAM.Localization;
+using BLAZAM.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Localization;
 using System.IO.Compression;
+using System.Security.Claims;
 
 namespace BLAZAM.Server.Pages.Download
 {
@@ -37,6 +39,10 @@ namespace BLAZAM.Server.Pages.Download
 
         public IActionResult OnGet()
         {
+            if(User.Claims.FirstOrDefault(c=>c.Type == ClaimTypes.Sid && c.Value == AppAuthenticationStateProvider.DemoSid) != null)
+            {
+                return Forbid();
+            }
             var inMemZip = GenerateZip();
             return File(inMemZip, "application/zip");
         }

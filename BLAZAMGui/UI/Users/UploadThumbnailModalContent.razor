@@ -1,23 +1,25 @@
 ﻿@using Microsoft.AspNetCore.Components.Forms;
 @inherits AppModalContent
-    @if (newThumbnail != null)
-    {
-        <Base64Image Data="newThumbnail" />
+@if (newThumbnail != null)
+{
+    <Base64Image Data="newThumbnail" />
 
-    }
-    <MudText>
-        @AppLocalization[Lang.Upload_Thumbnail_Photo]
-    </MudText>
-    <MudFileUpload T="IBrowserFile" FilesChanged="LoadIcon">
-            <MudButton HtmlTag="label"
-            Variant="Variant.Filled"
-            Color="Color.Primary"
-            StartIcon="@Icons.Material.Filled.CloudUpload"
-
-            Disabled=LoadingData>
-                @AppLocalization[Lang.Upload_File]
-            </MudButton>
-    </MudFileUpload>
+}
+<MudText>
+    @AppLocalization[Lang.Upload_Thumbnail_Photo]
+</MudText>
+<MudFileUpload T="IBrowserFile" FilesChanged="LoadIcon">
+    <CustomContent>
+        <MudButton Variant="Variant.Filled"
+                   Color="Color.Primary"
+                   OnClick="@context.OpenFilePickerAsync"
+                   StartIcon="@Icons.Material.Filled.CloudUpload"
+                   Disabled=LoadingData>
+            @AppLocalization[Lang.Upload_File]
+        </MudButton>
+    </CustomContent>
+    <SelectedTemplate />
+</MudFileUpload>
 @code {
     byte[]? newThumbnail;
     [Parameter]
@@ -44,10 +46,12 @@
                 }
             }
         }
-        catch(IOException ex){
+        catch (IOException ex)
+        {
             SnackBarService.Error(ex.Message);
         }
-        catch(Exception ex){
+        catch (Exception ex)
+        {
             Loggers.SystemLogger.Error(ex, "Error uploading thumbnail image.");
         }
         await InvokeStateHasChangedAsync();

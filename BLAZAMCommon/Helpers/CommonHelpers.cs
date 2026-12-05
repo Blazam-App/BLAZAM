@@ -1,5 +1,4 @@
-﻿using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.Processing;
+﻿using NetVips;
 using System.Collections;
 using System.Diagnostics.Eventing.Reader;
 using System.Globalization;
@@ -321,34 +320,21 @@ namespace BLAZAM.Helpers
         /// <param name="maxDimension">The maximum dimension (width or height) for the resized image.</param>
         /// <param name="cropToSquare">If true, the image is cropped to a square before resizing. Defaults to false.</param>
         /// <returns>A byte array of the resized image in PNG format, or an empty byte array if the input is null.</returns>
-        public static byte[] ResizeRawImage(this byte[] rawImage, int maxDimension, bool cropToSquare = false) // Renamed
+        public static byte[] ResizeRawImage(this byte[] rawImage, int maxDimension, bool cropToSquare = false)
         {
-            if (rawImage == null)
+            if (rawImage == null || rawImage.Length == 0)
             {
                 return Array.Empty<byte>();
             }
-            using var image = Image.Load(rawImage);
-            if (image.Height > image.Width)
-            {
-                if (cropToSquare)
-                {
-                    image.Mutate(x => x.Crop(image.Width, image.Width));
-                }
 
-                image.Mutate(x => x.Resize(0, maxDimension));
-            }
-            else
-            {
-                if (cropToSquare)
-                {
-                    image.Mutate(x => x.Crop(image.Height, image.Height));
-                }
+            using var resized = Image.ThumbnailBuffer(
+                rawImage,
+                maxDimension,
+                height: maxDimension,
+                crop: cropToSquare ? Enums.Interesting.Centre : Enums.Interesting.None
+            );
 
-                image.Mutate(x => x.Resize(maxDimension, 0));
-            }
-            using var ms = new MemoryStream();
-            image.SaveAsPng(ms);
-            return ms.ToArray();
+            return resized.WriteToBuffer(".png");
         }
 
         /// <summary>

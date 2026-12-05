@@ -1,4 +1,5 @@
 ﻿using BLAZAM.Common.Data.Database;
+using BLAZAM.Logger;
 
 namespace BLAZAM.Database.Context
 {
@@ -10,7 +11,7 @@ namespace BLAZAM.Database.Context
         {
             _appDatabaseFactory = appDatabaseFactory;
         }
-
+        private static readonly object _contextListLock = new();
         public DatabaseType DatabaseType => _appDatabaseFactory.DatabaseType;
 
         public bool ApplyDatabaseMigrations(bool force = false) => _appDatabaseFactory.ApplyDatabaseMigrations(force);
@@ -22,7 +23,10 @@ namespace BLAZAM.Database.Context
         public IDatabaseContext CreateDbContext()
         {
             var ctx = _appDatabaseFactory.CreateDbContext();
-            _userContexts.Add(ctx);
+            lock (_contextListLock)
+            {
+                _userContexts.Add(ctx);
+            }
 
             return ctx;
         }
@@ -30,16 +34,34 @@ namespace BLAZAM.Database.Context
         public async Task<IDatabaseContext> CreateDbContextAsync()
         {
             var ctx = await _appDatabaseFactory.CreateDbContextAsync();
-            _userContexts.Add(ctx);
-
+            lock (_contextListLock)
+            {
+                _userContexts.Add(ctx);
+            }
             return ctx;
         }
 
         public void Dispose()
         {
-            foreach (var ctx in _userContexts)
+            lock (_contextListLock)
             {
-                ctx.Dispose();
+                while (_userContexts.Count > 0)
+                {
+                    try
+                    {
+                        _userContexts[0].Dispose();
+                        
+                    }
+                    catch (Exception ex)
+                    {
+                        Loggers.DatabaseLogger.Error(ex,"Error disposing user scoped database context while disposing factory");
+
+                    }
+                    finally
+                    {
+                        _userContexts.RemoveAt(0);
+                    }
+                }
             }
         }
     }
