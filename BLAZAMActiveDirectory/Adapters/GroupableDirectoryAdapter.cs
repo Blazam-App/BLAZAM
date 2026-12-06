@@ -165,7 +165,7 @@ namespace BLAZAM.ActiveDirectory.Adapters
                         if (g.Group.Invoke("Add", [g.Member.DN]))
                         {
                             ToAssignTo.Remove(g);
-                            ActiveDirectoryEvents.DirectoryEntryEvent.Invoke(new()
+                            ActiveDirectoryEvents.DirectoryEntryChangedEvent.Invoke(new()
                             {
                                 EventType = ApplicationEventType.Assign,
                                 Entry = g.Member,
@@ -201,7 +201,7 @@ namespace BLAZAM.ActiveDirectory.Adapters
                         if (g.Group.Invoke("Remove", [g.Member.DN]))
                         {
                             ToUnassignFrom.Remove(g);
-                            ActiveDirectoryEvents.DirectoryEntryEvent.Invoke(new()
+                            ActiveDirectoryEvents.DirectoryEntryChangedEvent.Invoke(new()
                             {
                                 EventType = ApplicationEventType.Unassign,
                                 Entry = g.Member,

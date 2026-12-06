@@ -10,7 +10,7 @@ namespace BLAZAM.Gui.UI.OU
         {
             await base.OnInitializedAsync();
             await InvokeStateHasChangedAsync();
-            ActiveDirectoryEvents.DirectoryEntryEvent.Invoke(new()
+            ActiveDirectoryEvents.DirectoryEntryChangedEvent.Invoke(new()
             {
                 EventType = ApplicationEventType.Search,
                 Entry = OU,

@@ -386,7 +386,7 @@ namespace BLAZAM.ActiveDirectory.Adapters
                         RequirePasswordChange = true;
                         return CommitChanges().Result == JobResult.Passed;
                     }
-                    ActiveDirectoryEvents.DirectoryEntryEvent.Invoke(new()
+                    ActiveDirectoryEvents.DirectoryEntryChangedEvent.Invoke(new()
                     {
                         EventType = ApplicationEventType.PasswordChange,
                         Entry = this,
@@ -475,7 +475,7 @@ namespace BLAZAM.ActiveDirectory.Adapters
 
                 up.Save();
             }
-            ActiveDirectoryEvents.DirectoryEntryEvent.Invoke(new()
+            ActiveDirectoryEvents.DirectoryEntryChangedEvent.Invoke(new()
             {
                 EventType = ApplicationEventType.PasswordChange,
                 Entry = this,

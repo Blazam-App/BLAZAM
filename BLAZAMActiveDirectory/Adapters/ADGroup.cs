@@ -184,7 +184,7 @@ namespace BLAZAM.ActiveDirectory.Adapters
                         PostCommitSteps.Add(new JobStep($"Add {g.Member} to {g.Group}", (JobStep? step) =>
                         {
                             g.Group.Invoke("Add", new object[] { g.Member.DN });
-                            ActiveDirectoryEvents.DirectoryEntryEvent.Invoke(new()
+                            ActiveDirectoryEvents.DirectoryEntryChangedEvent.Invoke(new()
                             {
                                 EventType = ApplicationEventType.Assign,
                                 Entry = g.Member,
@@ -206,7 +206,7 @@ namespace BLAZAM.ActiveDirectory.Adapters
                     PostCommitSteps.Add(new JobStep($"Remove {g.Member}. from {g.Group}", (JobStep? step) =>
                     {
                         g.Group.Invoke("Remove", new object[] { g.Member.DN });
-                        ActiveDirectoryEvents.DirectoryEntryEvent.Invoke(new()
+                        ActiveDirectoryEvents.DirectoryEntryChangedEvent.Invoke(new()
                         {
                             EventType = ApplicationEventType.Unassign,
                             Entry = g.Member,

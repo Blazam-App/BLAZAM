@@ -54,7 +54,7 @@ namespace BLAZAM.Pages.API.v1
 
             foreach (var entry in data2)
             {
-                ActiveDirectoryEvents.DirectoryEntryEvent.Invoke(new()
+                ActiveDirectoryEvents.DirectoryEntryChangedEvent.Invoke(new()
                 {
                     EventType = ApplicationEventType.Search,
                     Entry = entry,

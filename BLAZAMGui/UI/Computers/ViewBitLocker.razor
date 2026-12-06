@@ -41,7 +41,7 @@
 
             _computer = (IADComputer?)(await BitLocker.GetParentAsync());
 
-            ActiveDirectoryEvents.DirectoryEntryEvent.Invoke(new()
+            ActiveDirectoryEvents.DirectoryEntryChangedEvent.Invoke(new()
                 {
                     EventType = ApplicationEventType.Search,
                     Entry = BitLocker,

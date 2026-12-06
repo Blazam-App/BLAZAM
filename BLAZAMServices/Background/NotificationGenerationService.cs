@@ -30,7 +30,7 @@ namespace BLAZAM.Services.Background
             _appLocalization = appLocalization;
             _emailService = emailService;
             _webHookPublisher = webHookPublisher;
-            ActiveDirectoryEvents.DirectoryEntryEvent.EventHandler += ProcessDirectoryEntryChangedEvent;
+            ActiveDirectoryEvents.DirectoryEntryChangedEvent.EventHandler += ProcessDirectoryEntryChangedEvent;
 
         }
         protected virtual void ProcessDirectoryEntryChangedEvent(object? sender, DirectoryEntryChangedEventArgs args)
