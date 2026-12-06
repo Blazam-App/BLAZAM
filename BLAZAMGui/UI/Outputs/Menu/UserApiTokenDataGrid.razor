@@ -57,7 +57,7 @@
     {
         LoadingData = true;
         await InvokeStateHasChangedAsync();
-        var token = JwtTokenService.GenerateJwtToken(_apiValidDays);
+        var token = JwtTokenService.GenerateJwtToken(_apiValidDays).ToSecureString();
         var decodedToken = JwtTokenService.DecodeJwtToken(token);
         var raw = decodedToken.Claims.FirstOrDefault(c => c.Type == "exp")?.Value;
         var lng = long.Parse(raw);
@@ -70,7 +70,7 @@
             Token = await token.EncryptAsync(),
             UserId = CurrentUser.State.Id,
             ExpiresAt = dt,
-            TokenHash = token.GetAppHashCode()
+            TokenHash = token.FromSecureString().GetAppHashCode()
         };
         Context.ApiTokens.Add(newToken);
         await Context.SaveChangesAsync();

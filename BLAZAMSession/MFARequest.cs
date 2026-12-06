@@ -1,5 +1,5 @@
 ﻿using BLAZAM.Database.Models;
-using BLAZAM.Session.Interfaces;
+using System.Security;
 
 namespace BLAZAM.Session
 {
@@ -13,7 +13,7 @@ namespace BLAZAM.Session
         /// <summary>
         /// The MFA token associated with this request (e.g., a state token from Duo). This field is read-only.
         /// </summary>
-        public readonly string MfaToken;
+        public readonly SecureString MfaToken;
 
         /// <summary>
         /// The URL to redirect the user to after successful MFA completion.
@@ -50,7 +50,7 @@ namespace BLAZAM.Session
         /// <param name="mfaToken">The MFA token.</param>
         /// <param name="redirectUrl">The URL to redirect to after MFA.</param>
         /// <param name="user">The user state initiating the MFA request.</param>
-        public MFARequest(MfaType mfaType, string mfaToken, string redirectUrl, IApplicationUserState user)
+        public MFARequest(MfaType mfaType, SecureString mfaToken, string redirectUrl, IApplicationUserState user)
         {
             this.MfaType = mfaType;
             this.MfaToken = mfaToken;
@@ -67,7 +67,7 @@ namespace BLAZAM.Session
         {
             if (obj is MFARequest other)
             {
-                return other.MfaToken.Equals(MfaToken);
+                return other.MfaToken.FromSecureString().Equals(MfaToken.FromSecureString());
             }
             return false;
         }
@@ -80,7 +80,7 @@ namespace BLAZAM.Session
         public bool Equals(MFARequest? other)
         {
             return other is not null &&
-                   MfaToken == other.MfaToken;
+                   MfaToken.FromSecureString() == other.MfaToken.FromSecureString();
         }
 
         /// <summary>
@@ -89,7 +89,7 @@ namespace BLAZAM.Session
         /// <returns>A hash code for the current object.</returns>
         public override int GetHashCode()
         {
-            return HashCode.Combine(MfaToken);
+            return HashCode.Combine(MfaToken.FromSecureString());
         }
 
         /// <summary>

@@ -187,7 +187,7 @@ namespace BLAZAM.Services
                         throw new AppException("HMAC Key not supplied to subscription set to use it.");
                     }
 
-                    var key = await subscription.HmacKey.DecryptAsync();
+                    var key = (await subscription.HmacKey.DecryptAsync()).FromSecureString();
                     if (key != null && key.StartsWith(prefix))
                     {
                         key = key.Substring(prefix.Length);

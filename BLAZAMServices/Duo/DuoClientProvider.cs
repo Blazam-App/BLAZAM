@@ -16,7 +16,7 @@ namespace BLAZAM.Services.Duo
 
 
         private string ClientId { get; set; }
-        private string ClientSecret { get; set; }
+        private SecureString ClientSecret { get; set; }
         private string ApiHost { get; set; }
         private string RedirectUri { get; set; }
 
@@ -43,7 +43,7 @@ namespace BLAZAM.Services.Duo
             {
                 throw new DuoException("A 'Client ID' configuration value is required in the appsettings file.");
             }
-            if (ClientSecret.IsNullOrWhiteSpace())
+            if (ClientSecret == null || ClientSecret.FromSecureString().IsNullOrWhiteSpace())
             {
                 throw new DuoException("A 'Client Secret' configuration value is required in the appsettings file.");
             }
@@ -51,7 +51,7 @@ namespace BLAZAM.Services.Duo
             {
                 throw new DuoException("An 'Api Host' configuration value is required in the appsettings file.");
             }
-            var client = new ClientBuilder(ClientId, ClientSecret, ApiHost, RedirectUri).Build();
+            var client = new ClientBuilder(ClientId, ClientSecret.FromSecureString(), ApiHost, RedirectUri).Build();
             return await client.DoHealthCheck();
         }
         public Client GetDuoClient(string callbackUri)
@@ -73,7 +73,7 @@ namespace BLAZAM.Services.Duo
             {
                 throw new DuoException("A 'Client ID' configuration value is required in the appsettings file.");
             }
-            if (ClientSecret.IsNullOrWhiteSpace())
+            if (ClientSecret?.FromSecureString().IsNullOrWhiteSpace() == true)
             {
                 throw new DuoException("A 'Client Secret' configuration value is required in the appsettings file.");
             }
@@ -86,7 +86,7 @@ namespace BLAZAM.Services.Duo
                 throw new DuoException("A 'Redirect URI' configuration value is required in the appsettings file.");
             }
 
-            return new ClientBuilder(ClientId, ClientSecret, ApiHost, RedirectUri).Build();
+            return new ClientBuilder(ClientId, ClientSecret.FromSecureString(), ApiHost, RedirectUri).Build();
         }
         public async Task<bool> VerifyCallback(string callbackUri, string username, string code)
         {

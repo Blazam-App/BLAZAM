@@ -147,7 +147,7 @@ namespace BLAZAM.Services.Background
                     if (settings.UseSMTPAuth)
                     {
                         // Authenticate with the server
-                        await client.AuthenticateAsync(settings.SMTPUsername, await settings.SMTPPassword.DecryptAsync());
+                        await client.AuthenticateAsync(settings.SMTPUsername, (await settings.SMTPPassword.DecryptAsync()).FromSecureString());
                     }
 
                     return client;

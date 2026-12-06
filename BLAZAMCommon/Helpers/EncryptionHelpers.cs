@@ -1,4 +1,5 @@
 ﻿using BLAZAM.Common.Data;
+using System.Security;
 
 namespace BLAZAM.Helpers
 {
@@ -33,14 +34,14 @@ namespace BLAZAM.Helpers
         /// </remarks>
         /// <param name="input">The ciphertext string to decrypt. If null, an empty string is returned.</param>
         /// <returns>The decrypted string, or an empty string if decryption fails or input is null.</returns>
-        public static string Decrypt(this string? input)
+        public static SecureString? Decrypt(this string? input)
         {
             if (input == null)
             {
-                return string.Empty;
+                return null;
             }
             var str = Encryption.Instance.DecryptObject<string>(input);
-            return str == null ? "" : str;
+            return str == null ? null : str.ToSecureString();
         }
         /// <summary>
         /// Asynchronously decrypts the specified string and converts the result to the requested type.
@@ -59,11 +60,11 @@ namespace BLAZAM.Helpers
         /// <param name="input">The encrypted string value to decrypt.</param>
         /// <returns>A task that represents the asynchronous operation. The task result contains the decrypted string, or <see
         /// langword="null"/> if decryption produces no value.</returns>
-        public static async Task<string?> DecryptAsync(this string? input)
+        public static async Task<SecureString?> DecryptAsync(this string? input)
         {
             if (input == null)
             {
-                return string.Empty;
+                return null;
             }
             return await Task.Run(() => input.Decrypt());
         }
@@ -71,7 +72,7 @@ namespace BLAZAM.Helpers
         /// Encrypts an object into a ciphertext string.
         /// </summary>
         /// <remarks>
-        /// Relies on <see cref="BLAZAM.Common.Data.Encryption.Instance"/>.
+        /// Relies on <see cref="Encryption.Instance"/>.
         /// </remarks>
         /// <param name="input">The object to encrypt. If null, null is returned.</param>
         /// <returns>The ciphertext string, or null if the input object is null or encryption fails.</returns>
@@ -80,6 +81,10 @@ namespace BLAZAM.Helpers
             if (input == null)
             {
                 return null;
+            }
+            if(input is SecureString secureString)
+            {
+                return Encryption.Instance.EncryptObject(secureString.FromSecureString());
             }
             return Encryption.Instance.EncryptObject(input);
         }

@@ -16,9 +16,9 @@ namespace BLAZAM.Services.Duo
             return _authenticator.GenerateSetupCode("Blazam", accountName, accountSecretKey, false);
         }
 
-        public bool ValidateTwoFactorPIN(SecureString accountSecretKey, string twoFactorCodeFromClient)
+        public bool ValidateTwoFactorPIN(SecureString accountSecretKey, SecureString twoFactorCodeFromClient)
         {
-            return _authenticator.ValidateTwoFactorPIN(accountSecretKey.FromSecureString(), twoFactorCodeFromClient, TimeSpan.FromMinutes(3));
+            return _authenticator.ValidateTwoFactorPIN(accountSecretKey.FromSecureString(), twoFactorCodeFromClient.FromSecureString(), TimeSpan.FromMinutes(3));
         }
     }
 }

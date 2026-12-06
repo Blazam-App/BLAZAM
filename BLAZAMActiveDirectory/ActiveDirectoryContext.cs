@@ -476,7 +476,7 @@ namespace BLAZAM.ActiveDirectory
     DirectoryContextType.Domain,
     ConnectionSettings.FQDN,
     ConnectionSettings.Username,
-    ConnectionSettings.Password.Decrypt()
+    ConnectionSettings.Password.Decrypt().FromSecureString()
     );
 
         /// <summary>

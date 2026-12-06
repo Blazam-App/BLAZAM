@@ -179,7 +179,7 @@
         }
 
         var decryptedSecret = await duoSecretInDb.DecryptAsync<string>();
-        if (!newDuoSecret.Equals(duoSecretInDb) || decryptedSecret?.Equals(duoSecretInDb)==true)
+        if (newDuoSecret?.Equals(duoSecretInDb)==false)
         {
 
             settings.DuoClientSecret = await newDuoSecret.EncryptAsync();

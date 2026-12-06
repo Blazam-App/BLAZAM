@@ -371,7 +371,7 @@ namespace BLAZAM.ActiveDirectory.Adapters
                 throw new AppException("Directory settings not found when trying to change directory user password");
             }
 
-            var directoryPassword = DirectorySettings.Password.Decrypt().ToSecureString();
+            var directoryPassword = DirectorySettings.Password.Decrypt();
             if (directoryPassword == null)
             {
                 return false;

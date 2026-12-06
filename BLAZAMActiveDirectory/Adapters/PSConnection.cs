@@ -99,7 +99,7 @@ namespace BLAZAM.ActiveDirectory.Adapters
                 return services;
             }
         }
-        private PSCredential Credential => new PSCredential(directory.ConnectionSettings.Username + "@" + directory.ConnectionSettings.FQDN, directory.ConnectionSettings.Password.Decrypt().ToSecureString());
+        private PSCredential Credential => new PSCredential(directory.ConnectionSettings.Username + "@" + directory.ConnectionSettings.FQDN, directory.ConnectionSettings.Password.Decrypt());
         public int Processor
         {
             get
@@ -175,7 +175,7 @@ namespace BLAZAM.ActiveDirectory.Adapters
             CimCredential Credentials = new CimCredential(PasswordAuthenticationMechanism.Basic,
                 directory.ConnectionSettings.FQDN,
                 directory.ConnectionSettings.Username,
-                directory.ConnectionSettings.Password.Decrypt().ToSecureString());
+                directory.ConnectionSettings.Password.Decrypt());
 
             WSManSessionOptions SessionOptions = new WSManSessionOptions();
             SessionOptions.AddDestinationCredentials(Credentials);

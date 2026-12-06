@@ -5,6 +5,7 @@ using BLAZAM.Logger;
 using BLAZAM.Session.Interfaces;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
+using System.Security;
 using System.Security.Claims; // Added
 
 namespace BLAZAM.Session
@@ -177,7 +178,7 @@ namespace BLAZAM.Session
         /// <param name="mfaToken">The MFA token (e.g., Duo state).</param> 
         /// <param name="state">The user state associated with this MFA attempt.</param> 
         /// <param name="returnURL">The URL to return to after MFA completion.</param>
-        public void SetMFAUserState(MfaType mfaType, string mfaToken, IApplicationUserState state, string returnURL = "/")
+        public void SetMFAUserState(MfaType mfaType, SecureString mfaToken, IApplicationUserState state, string returnURL = "/")
         {
             ClaimsPrincipal? clonedPrincipal = null;
             if (state?.User != null)
@@ -193,7 +194,7 @@ namespace BLAZAM.Session
                 state.PermissionDelegates.AddRange(oldState.PermissionDelegates);
                 state.PermissionMappings.AddRange(oldState.PermissionMappings);
             }
-            Loggers.SystemLogger.Information("ApplicationUserStateService.SetMFAUserState: Adding MFA request to queue for UserGUID {UserGUID}, MFAToken (hash): {MFATokenHash}.", state?.User?.FindFirstValue(ClaimTypes.Sid) ?? "Unknown", mfaToken?.GetAppHashCode().ToString() ?? "N/A");
+            Loggers.SystemLogger.Information("ApplicationUserStateService.SetMFAUserState: Adding MFA request to queue for UserGUID {UserGUID}, MFAToken (hash): {MFATokenHash}.", state?.User?.FindFirstValue(ClaimTypes.Sid) ?? "Unknown", mfaToken.FromSecureString().GetAppHashCode().ToString() ?? "N/A");
             MFARequest mfaRequest = new(mfaType, mfaToken, returnURL, state);
             lock (_mfaQueueLock)
             {

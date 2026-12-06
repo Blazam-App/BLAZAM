@@ -54,7 +54,7 @@ TextChanged="@((key)=>{_=Authenticate();})"
     {
         if (Passcode != null)
         {
-            var validToken = GoogleAuthenticatorService.ValidateTwoFactorPIN(AuthSecret, Passcode.Replace(" ", ""));
+            var validToken = GoogleAuthenticatorService.ValidateTwoFactorPIN(AuthSecret, Passcode.Replace(" ", "").ToSecureString());
             if (validToken)
             {
                 Authenticated = true;

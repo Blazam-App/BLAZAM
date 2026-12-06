@@ -86,7 +86,7 @@ namespace BLAZAM.Common.Data
         /// <summary>
         /// Gets or sets the multi-factor authentication token.
         /// </summary>
-        public string? MFAToken { get; set; }
+        public SecureString? MFAToken { get; set; }
 
         /// <summary>
         /// Gets or sets the redirect URL for multi-factor authentication.
