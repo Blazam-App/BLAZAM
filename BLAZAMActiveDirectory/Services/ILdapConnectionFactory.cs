@@ -2,7 +2,7 @@
 using BLAZAM.Database.Models;
 using System.DirectoryServices.Protocols;
 
-namespace BLAZAM.ActiveDirectory
+namespace BLAZAM.ActiveDirectory.Services
 {
     public interface ILdapConnectionFactory : IDisposable
     {

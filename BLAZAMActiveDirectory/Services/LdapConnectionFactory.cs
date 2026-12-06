@@ -6,7 +6,7 @@ using System.Diagnostics;
 using System.DirectoryServices.Protocols;
 using System.Net;
 
-namespace BLAZAM.ActiveDirectory
+namespace BLAZAM.ActiveDirectory.Services
 {
     public class LdapConnectionFactory : IDisposable
     {
