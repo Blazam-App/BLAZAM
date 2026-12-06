@@ -371,7 +371,7 @@ namespace BLAZAM.ActiveDirectory.Adapters
                 throw new AppException("Directory settings not found when trying to change directory user password");
             }
 
-            var directoryPassword = DirectorySettings.Password.Decrypt().ToSecureString();
+            var directoryPassword = DirectorySettings.Password.Decrypt();
             if (directoryPassword == null)
             {
                 return false;
@@ -386,7 +386,7 @@ namespace BLAZAM.ActiveDirectory.Adapters
                         RequirePasswordChange = true;
                         return CommitChanges().Result == JobResult.Passed;
                     }
-                    ActiveDirectoryEvents.DirectoryEntryEvent.Invoke(new()
+                    ActiveDirectoryEvents.DirectoryEntryChangedEvent.Invoke(new()
                     {
                         EventType = ApplicationEventType.PasswordChange,
                         Entry = this,
@@ -475,7 +475,7 @@ namespace BLAZAM.ActiveDirectory.Adapters
 
                 up.Save();
             }
-            ActiveDirectoryEvents.DirectoryEntryEvent.Invoke(new()
+            ActiveDirectoryEvents.DirectoryEntryChangedEvent.Invoke(new()
             {
                 EventType = ApplicationEventType.PasswordChange,
                 Entry = this,

@@ -76,7 +76,7 @@
                           RequiredError="@AppLocalization["You must provide a token when authorization is enabled."]"
                           Disabled="_newSubscription.WebHookAuthorization==WebHookAuthorization.None"
                           T="string"
-                          Value=_newSubscription.AuthorizationToken.Decrypt()
+                          Value=_newSubscription.AuthorizationToken.Decrypt().FromSecureString()
                           ValueChanged=@((val)=>{_newSubscription.AuthorizationToken = val.Encrypt(); }) />
 
         </MudStack>

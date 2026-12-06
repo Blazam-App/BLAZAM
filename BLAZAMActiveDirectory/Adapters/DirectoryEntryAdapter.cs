@@ -481,7 +481,7 @@ namespace BLAZAM.ActiveDirectory.Adapters
                 {
                     var originalOU = GetParent() as IADOrganizationalUnit;
                     DirectoryEntry?.MoveTo(parentOUToMoveTo.DirectoryEntry);
-                    ActiveDirectoryEvents.DirectoryEntryEvent.Invoke(new()
+                    ActiveDirectoryEvents.DirectoryEntryChangedEvent.Invoke(new()
                     {
                         EventType = ApplicationEventType.Move,
                         Entry = this,
@@ -920,7 +920,7 @@ namespace BLAZAM.ActiveDirectory.Adapters
                     {
                         if (commitedChanges.Any(c => c.Field != ActiveDirectoryFields.MemberOf.FieldName))
                         {
-                            ActiveDirectoryEvents.DirectoryEntryEvent.Invoke(new()
+                            ActiveDirectoryEvents.DirectoryEntryChangedEvent.Invoke(new()
                             {
                                 EventType = ApplicationEventType.Modify,
                                 Entry = this,
@@ -975,7 +975,7 @@ namespace BLAZAM.ActiveDirectory.Adapters
                     var auditStep = new JobStep("Audit Creation", (step) =>
                     {
                         var entry = (IADUser?)Directory.FindGlobalEntryByDn(DN)!;
-                        ActiveDirectoryEvents.DirectoryEntryEvent.Invoke(new()
+                        ActiveDirectoryEvents.DirectoryEntryChangedEvent.Invoke(new()
                         {
                             EventType = ApplicationEventType.Create,
                             Entry = entry,
@@ -1077,7 +1077,7 @@ namespace BLAZAM.ActiveDirectory.Adapters
                                     DirectoryEntry.Children.Remove(child);
                                     if (childAdapter != null)
                                     {
-                                        ActiveDirectoryEvents.DirectoryEntryEvent.Invoke(new()
+                                        ActiveDirectoryEvents.DirectoryEntryChangedEvent.Invoke(new()
                                         {
                                             EventType = ApplicationEventType.Delete,
                                             Entry = childAdapter,
@@ -1091,7 +1091,7 @@ namespace BLAZAM.ActiveDirectory.Adapters
                         }
 
                         DirectoryEntry?.Parent.Children.Remove(DirectoryEntry);
-                        ActiveDirectoryEvents.DirectoryEntryEvent.Invoke(new()
+                        ActiveDirectoryEvents.DirectoryEntryChangedEvent.Invoke(new()
                         {
                             EventType = ApplicationEventType.Delete,
                             Entry = clone,

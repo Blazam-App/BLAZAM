@@ -30,7 +30,8 @@
 
 
         <SettingsField Label="@AppLocalization[Lang.MFA_Type]">
-            <MudRadioGroup Value="settings.MFAType" ValueChanged="@((MfaType type)=>{MFATypeChanged(type);})">
+            <MudRadioGroup Value="settings.MFAType"
+                           ValueChanged="@((MfaType type)=>{MFATypeChanged(type);})">
                 <MudRadio Value="MfaType.CiscoDuo">
                     @AppLocalization[Lang.Cisco_Duo]
                 </MudRadio>
@@ -46,7 +47,8 @@
         {
             <SettingsField Label="@AppLocalization[Lang.Duo_Security_MFA]">
 
-                <StatusCheck Status=duoHealthCheckResult Text="@AppLocalization[Lang.Duo_Health_Check]" />
+                <StatusCheck Status=duoHealthCheckResult
+                             Text="@AppLocalization[Lang.Duo_Health_Check]" />
             </SettingsField>
             <SettingsField Label="@AppLocalization[Lang.Duo_Enabled]">
 
@@ -70,17 +72,23 @@
             </SettingsField>
             <SettingsField Label=@AppLocalization[Lang.Duo_ClientID]>
 
-                <MudTextField Label=@AppLocalization[Lang.Duo_ClientID] InputType="InputType.Text" @bind-Value="@settings.DuoClientId" />
+                <MudTextField Label=@AppLocalization[Lang.Duo_ClientID]
+                              InputType="InputType.Text"
+                              @bind-Value="@settings.DuoClientId" />
 
             </SettingsField>
             <SettingsField Label=@AppLocalization[Lang.Duo_ClientSecret]>
 
-                <MudTextField Label=@AppLocalization[Lang.Duo_ClientSecret] InputType="InputType.Password" @bind-Value="@settings.DuoClientSecret" />
+                <MudTextField Label=@AppLocalization[Lang.Duo_ClientSecret]
+                              InputType="InputType.Password"
+                              @bind-Value="@settings.DuoClientSecret" />
 
             </SettingsField>
             <SettingsField Label=@AppLocalization[Lang.Duo_ApiHost]>
 
-                <MudTextField Label=@AppLocalization[Lang.Duo_ApiHost] InputType="InputType.Text" @bind-Value="@settings.DuoApiHost" />
+                <MudTextField Label=@AppLocalization[Lang.Duo_ApiHost]
+                              InputType="InputType.Text"
+                              @bind-Value="@settings.DuoApiHost" />
 
             </SettingsField>
 
@@ -113,12 +121,12 @@
 </MudForm>
 @code {
 
-        AuthenticationSettings settings = new AuthenticationSettings();
-        string newAdminPassword;
-        string newDuoSecret;
-        string adminPasswordInDb;
-        string duoSecretInDb;
-        bool? duoHealthCheckResult = null;
+    AuthenticationSettings settings = new AuthenticationSettings();
+    string newAdminPassword;
+    string newDuoSecret;
+    string adminPasswordInDb;
+    string duoSecretInDb;
+    bool? duoHealthCheckResult = null;
 
     protected override async Task OnInitializedAsync()
     {
@@ -169,7 +177,7 @@
     protected override async Task Save()
     {
         var decryptedPass = await adminPasswordInDb.DecryptAsync<string>();
-        if (!newAdminPassword.Equals(adminPasswordInDb) || decryptedPass?.Equals(adminPasswordInDb)==true)
+        if (!newAdminPassword.Equals(adminPasswordInDb) || decryptedPass?.Equals(adminPasswordInDb) == true)
         {
 
             settings.AdminPassword = await newAdminPassword.EncryptAsync();
@@ -179,7 +187,7 @@
         }
 
         var decryptedSecret = await duoSecretInDb.DecryptAsync<string>();
-        if (!newDuoSecret.Equals(duoSecretInDb) || decryptedSecret?.Equals(duoSecretInDb)==true)
+        if (newDuoSecret?.Equals(duoSecretInDb) == false)
         {
 
             settings.DuoClientSecret = await newDuoSecret.EncryptAsync();
@@ -198,5 +206,5 @@
             ? DuoUnreachableBehavior.Bypass
             : DuoUnreachableBehavior.Block;
     }
-   
+
 }

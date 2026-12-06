@@ -9,6 +9,7 @@ using BLAZAM.Services.Duo;
 using BLAZAM.Session.Interfaces;
 using Microsoft.AspNetCore.Components;
 using Microsoft.EntityFrameworkCore;
+using System.Security;
 
 namespace BLAZAM.Pages
 {
@@ -60,12 +61,12 @@ namespace BLAZAM.Pages
         private bool _askForAnswers;
         private bool _tokenRequired;
         private string _submittedPin;
-        private string _question1;
-        private string _question2;
-        private string _question3;
-        private string _submittedAnswer1;
-        private string _submittedAnswer2;
-        private string _submittedAnswer3;
+        private SecureString? _question1;
+        private SecureString? _question2;
+        private SecureString? _question3;
+        private string? _submittedAnswer1;
+        private string? _submittedAnswer2;
+        private string? _submittedAnswer3;
         private string _errorMessage;
         private IADUser? _userToReset;
         private const string Not_Allowed_Message = "Either the user does not exist or can not reset their password";
@@ -208,20 +209,22 @@ namespace BLAZAM.Pages
 
         }
 
-        private bool CheckAnswer(string submitted, string? stored)
+        private bool CheckAnswer(string? submitted, SecureString? stored)
         {
-            if (stored.IsNullOrEmpty())
+            if (stored.FromSecureString().IsNullOrEmpty())
             {
                 return false;
             }
-            var su = submitted.AppTrim().ToLower();
-            var st = stored.AppTrim().ToLower();
-            if (!su.Equals(st, StringComparison.InvariantCultureIgnoreCase))
+            var su = submitted?.AppTrim().ToLower();
+            var st = stored.FromSecureString().AppTrim().ToLower();
+            if (su?.Equals(st, StringComparison.InvariantCultureIgnoreCase) != true)
             {
                 SnackBarService.Error("Invalid answers entered.");
-
+                st = null;
                 return false;
             }
+            st = null;
+
             return true;
         }
 
@@ -428,7 +431,7 @@ namespace BLAZAM.Pages
             else if (_auth.ShouldPerformGoogleAuthenticatorMFA(appUser.Preferences, LoginRequest, authSettings) && !_mfaValid)
             {
                 var userSecret = await appUser.Preferences.AuthenticatorSecret.DecryptAsync();
-                _ = googleAuthenticatorModal?.ShowAsync(userSecret.ToSecureString());
+                _ = googleAuthenticatorModal?.ShowAsync(userSecret);
                 userSecret = null;
                 return false;
             }

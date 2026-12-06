@@ -6,7 +6,7 @@ using System.Diagnostics;
 using System.DirectoryServices.Protocols;
 using System.Net;
 
-namespace BLAZAM.ActiveDirectory
+namespace BLAZAM.ActiveDirectory.Services
 {
     public class LdapConnectionFactory : IDisposable
     {
@@ -301,7 +301,7 @@ namespace BLAZAM.ActiveDirectory
 
 
                 // 4. Provide credentials
-                NetworkCredential credential = new NetworkCredential(settings.Username + "@" + settings.FQDN, settings.Password.Decrypt().ToSecureString());
+                NetworkCredential credential = new NetworkCredential(settings.Username + "@" + settings.FQDN, settings.Password.Decrypt());
                 connection.Credential = credential;
                 // 5. Bind to the server (establish the connection and authenticate)
                 Loggers.ActiveDirectoryLogger.Information($"Attempting LDAPS connection to {serverHostname ?? settings.ServerAddress}:{settings.ServerPort} as {settings.Username}...");
@@ -366,11 +366,12 @@ namespace BLAZAM.ActiveDirectory
                 var currentConnection = new LdapConnection(identifier);
 
                 // 3. Provide credentials
-                NetworkCredential credential = new NetworkCredential(settings.Username + "@" + settings.FQDN, settings.Password.Decrypt().ToSecureString());
+                NetworkCredential credential = new NetworkCredential(settings.Username + "@" + settings.FQDN, settings.Password.Decrypt());
                 currentConnection.SessionOptions.ProtocolVersion = 3;
                 currentConnection.Timeout = TimeSpan.FromSeconds(5);
                 if (OperatingSystem.IsWindows())
                 {
+                    currentConnection.AuthType = AuthType.Negotiate;
                     currentConnection.SessionOptions.TcpKeepAlive = true;
                     currentConnection.SessionOptions.Signing = true;
                     currentConnection.SessionOptions.Sealing = true;

@@ -64,7 +64,7 @@
     protected override void OnInitialized()
     {
         base.OnInitialized();
-        authSecret = CurrentUser?.State?.Preferences?.AuthenticatorSecret?.Decrypt().ToSecureString();
+        authSecret = CurrentUser?.State?.Preferences?.AuthenticatorSecret?.Decrypt();
         _authenticated = false;
     }
     public async Task<string?> ShowAsync(SecureString? customSecret = null, string? customRegistrationUri = null)

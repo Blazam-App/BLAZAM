@@ -37,7 +37,7 @@
                     _decryptedToken = Token.Decrypt<string>()?.ToSecureString();
 
                     if(!_decryptedToken.FromSecureString().IsNullOrEmpty()){
-                        var decodedToken = JwtTokenService.DecodeJwtToken(_decryptedToken.FromSecureString());
+                        var decodedToken = JwtTokenService.DecodeJwtToken(_decryptedToken);
                         if (decodedToken == null)
                         {
                             _undecodableJwtToken = true;

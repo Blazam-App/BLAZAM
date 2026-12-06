@@ -18,7 +18,7 @@ namespace BLAZAM.Gui.UI.Computers
             }
             if (Computer != null)
             {
-                ActiveDirectoryEvents.DirectoryEntryEvent.Invoke(new()
+                ActiveDirectoryEvents.DirectoryEntryChangedEvent.Invoke(new()
                 {
                     EventType = ApplicationEventType.Search,
                     Entry = Computer,
@@ -62,7 +62,7 @@ namespace BLAZAM.Gui.UI.Computers
 
                     Computer.Delete(true);
                     SnackBarService.Success(Computer.CanonicalName + " has been deleted.");
-                    ActiveDirectoryEvents.DirectoryEntryEvent.Invoke(new()
+                    ActiveDirectoryEvents.DirectoryEntryChangedEvent.Invoke(new()
                     {
                         EventType = ApplicationEventType.Delete,
                         Entry = Computer,

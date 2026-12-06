@@ -88,7 +88,7 @@ namespace BLAZAM.Pages
                 {
                     if (!otpCode.IsNullOrEmpty())
                     {
-                        LoginRequest.MFAToken = otpCode;
+                        LoginRequest.MFAToken = otpCode.ToSecureString();
                     }
                     var response = await JSRuntime.InvokeAsync<string>("attemptSignIn", LoginRequest);
                     authenticationResult = response.FromJson<LoginRequest>();
@@ -177,7 +177,7 @@ namespace BLAZAM.Pages
 
                     break;
                 case LoginResultStatus.GoogleAuthenticatorRequested:
-                    await PerformGoogleAuthenticatorValidation(authenticationResult.MFAToken?.ToSecureString());
+                    await PerformGoogleAuthenticatorValidation(authenticationResult.MFAToken);
                     break;
                 case LoginResultStatus.OK:
                     attemptingSignIn = true;

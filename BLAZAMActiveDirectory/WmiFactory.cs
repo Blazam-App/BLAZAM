@@ -21,7 +21,7 @@ namespace BLAZAM.Common.Data.Services
                 ConnectionOptions connectionOptions = new()
                 {
                     Username = settings.Username + "@" + settings.FQDN,
-                    SecurePassword = settings.Password.Decrypt().ToSecureString(),
+                    SecurePassword = settings.Password.Decrypt(),
                     Impersonation = ImpersonationLevel.Impersonate,
                     Timeout = TimeSpan.FromSeconds(5),
                     Authentication = AuthenticationLevel.PacketPrivacy

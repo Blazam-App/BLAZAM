@@ -14,7 +14,7 @@ namespace BLAZAM.Helpers
                 FQDN = settings.FQDN,
                 Username = settings.Username,
 
-                Password = settings.Password.Decrypt().ToSecureString(),
+                Password = settings.Password.Decrypt(),
             };
 
         }
@@ -25,7 +25,7 @@ namespace BLAZAM.Helpers
             {
                 FQDN = settings.UpdateDomain,
                 Username = settings.UpdateUsername,
-                Password = settings.UpdatePassword.Decrypt().ToSecureString()
+                Password = settings.UpdatePassword.Decrypt()
             };
 
         }

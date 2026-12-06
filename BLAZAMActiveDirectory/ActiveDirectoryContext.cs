@@ -1,6 +1,7 @@
 ﻿using BLAZAM.ActiveDirectory.Adapters;
 using BLAZAM.ActiveDirectory.Data;
 using BLAZAM.ActiveDirectory.Searchers;
+using BLAZAM.ActiveDirectory.Services;
 using BLAZAM.Common.Data;
 using BLAZAM.Common.Data.Services;
 using BLAZAM.Common.Exceptions;
@@ -476,7 +477,7 @@ namespace BLAZAM.ActiveDirectory
     DirectoryContextType.Domain,
     ConnectionSettings.FQDN,
     ConnectionSettings.Username,
-    ConnectionSettings.Password.Decrypt()
+    ConnectionSettings.Password.Decrypt().FromSecureString()
     );
 
         /// <summary>

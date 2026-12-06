@@ -48,7 +48,7 @@ namespace BLAZAM.Services.Background
         {
             if (!_initialized)
             {
-                ActiveDirectoryEvents.DirectoryEntryEvent.EventHandler += ProcessDirectoryEntryChanged;
+                ActiveDirectoryEvents.DirectoryEntryChangedEvent.EventHandler += ProcessDirectoryEntryChanged;
 
                 _initialized = true;
 

@@ -77,13 +77,13 @@ namespace BLAZAM.Services
         /// </summary>
         /// <param name="token">The JWT string to decode.</param>
         /// <returns>A <see cref="ClaimsPrincipal"/> representing the identity in the token, or null if validation fails.</returns>
-        public ClaimsPrincipal DecodeJwtToken(string token)
+        public ClaimsPrincipal DecodeJwtToken(SecureString token)
         {
             var tokenHandler = new JwtSecurityTokenHandler();
 
             try
             {
-                tokenHandler.ValidateToken(token, new TokenValidationParameters
+                tokenHandler.ValidateToken(token.FromSecureString(), new TokenValidationParameters
                 {
                     ValidateIssuerSigningKey = true,
                     IssuerSigningKey = new SymmetricSecurityKey(Encryption.Instance.APITokenKey),

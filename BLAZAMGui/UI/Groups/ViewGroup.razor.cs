@@ -15,7 +15,7 @@ namespace BLAZAM.Gui.UI.Groups
         {
             await base.OnInitializedAsync();
             await InvokeStateHasChangedAsync();
-            ActiveDirectoryEvents.DirectoryEntryEvent.Invoke(new()
+            ActiveDirectoryEvents.DirectoryEntryChangedEvent.Invoke(new()
             {
                 EventType = ApplicationEventType.Search,
                 Entry = Group,

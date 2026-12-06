@@ -21,7 +21,7 @@
         {
             lock (_authorizedRequestsLock)
             {
-                var request = _authorizedRequests.FirstOrDefault(r => r.MFAToken == mfaToken && r.Token == token);
+                var request = _authorizedRequests.FirstOrDefault(r => r.MFAToken.FromSecureString() == mfaToken && r.Token == token);
                 if (request != null && request.Expiration > DateTime.UtcNow)
                 {
                     return true;
@@ -33,7 +33,7 @@
         {
             lock (_authorizedRequestsLock)
             {
-                var request = _authorizedRequests.FirstOrDefault(r => r.MFAToken == mfaToken && r.Token == token);
+                var request = _authorizedRequests.FirstOrDefault(r => r.MFAToken.FromSecureString() == mfaToken && r.Token == token);
                 if (request != null && request.Expiration > DateTime.UtcNow)
                 {
                     return request.User;
@@ -41,7 +41,7 @@
                 return null;
             }
         }
-        public void AddAuthorizedRequest(IADUser user, string? mFAToken)
+        public void AddAuthorizedRequest(IADUser user, SecureString? mFAToken)
         {
             lock (_authorizedRequestsLock)
             {
@@ -53,7 +53,7 @@
         {
             lock (_authorizedRequestsLock)
             {
-                var matching = _authorizedRequests.FirstOrDefault(x => x.MFAToken.Equals(state));
+                var matching = _authorizedRequests.FirstOrDefault(x => x.MFAToken.FromSecureString().Equals(state));
                 return matching;
             }
         }
@@ -63,10 +63,10 @@
         public IADUser User { get; set; }
         public DateTime Expiration { get; set; }
 
-        public string? MFAToken { get; set; }
+        public SecureString? MFAToken { get; set; }
 
         public string Token { get; set; } = Guid.NewGuid().ToString();
-        public AuthorizedPasswordResetRequest(IADUser user, string? mFAToken)
+        public AuthorizedPasswordResetRequest(IADUser user, SecureString? mFAToken)
         {
             User = user;
             Expiration = DateTime.UtcNow.AddMinutes(1);

@@ -220,10 +220,10 @@ namespace BLAZAMCommon.Tests.Data
             var testToken = "mfaToken123";
 
             // Act
-            loginRequest.MFAToken = testToken;
+            loginRequest.MFAToken = testToken.ToSecureString();
 
             // Assert
-            Assert.Equal(testToken, loginRequest.MFAToken);
+            Assert.Equal(testToken, loginRequest.MFAToken.FromSecureString());
         }
 
         [Fact]

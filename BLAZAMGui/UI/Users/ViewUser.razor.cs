@@ -74,7 +74,7 @@ namespace BLAZAM.Gui.UI.Users
 
             if (Contact != null)
             {
-                ActiveDirectoryEvents.DirectoryEntryEvent.Invoke(new()
+                ActiveDirectoryEvents.DirectoryEntryChangedEvent.Invoke(new()
                 {
 
                     EventType = ApplicationEventType.Search,

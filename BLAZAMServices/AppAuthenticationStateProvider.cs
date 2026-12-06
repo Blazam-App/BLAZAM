@@ -137,7 +137,7 @@ namespace BLAZAM.Services
         /// before login.
         /// </summary>
         /// <returns>An unauthenticated anonymous User ClaimsPrincipal</returns>
-        private static ClaimsPrincipal GetAnonymous(string? sessionId = null, string? mfaToken = null)
+        private static ClaimsPrincipal GetAnonymous(string? sessionId = null, SecureString? mfaToken = null)
         {
 
             var identity = new ClaimsIdentity(new[]
@@ -149,7 +149,7 @@ namespace BLAZAM.Services
                 }, null);
             if (mfaToken != null)
             {
-                identity.AddClaim(new Claim(ClaimTypes.Rsa, mfaToken));
+                identity.AddClaim(new Claim(ClaimTypes.Rsa, mfaToken.FromSecureString()));
             }
 
             return new ClaimsPrincipal(identity);
@@ -290,7 +290,7 @@ namespace BLAZAM.Services
             {
                 return null;
             }
-            if (loginReq.Password == adminPass)
+            if (loginReq.Password == adminPass.FromSecureString())
             {
                 loginReq.AuthenticationResult = LoginResultStatus.OK;
                 return await SetUser(GetLocalAdmin());
@@ -331,7 +331,7 @@ namespace BLAZAM.Services
         {
             var passcode = loginReq.MFAToken;
             loginReq.MFAToken = await userSettings.AuthenticatorSecret.DecryptAsync();
-            if (passcode.IsNullOrEmpty() || !_googleAuthenticatorService.ValidateTwoFactorPIN(loginReq.MFAToken.ToSecureString(), passcode))
+            if (passcode.FromSecureString().IsNullOrEmpty() || !_googleAuthenticatorService.ValidateTwoFactorPIN(loginReq.MFAToken, passcode))
             {
                 var twostepState = GetAnonymous(loginReq.Id.ToString(), loginReq.MFAToken);
                 var authResult = await SetUser(twostepState);
@@ -400,7 +400,7 @@ namespace BLAZAM.Services
 
         public bool ShouldPerformGoogleAuthenticatorMFA(AppUser? userSettings, LoginRequest loginReq, AuthenticationSettings? settings)
         {
-            if (userSettings != null && userSettings.AuthenticatorSecret?.Decrypt().IsNullOrEmpty() == false)
+            if (userSettings != null && userSettings.AuthenticatorSecret?.Decrypt() != null)
             {
                 return true;
             }
@@ -491,7 +491,7 @@ namespace BLAZAM.Services
             string state = Client.GenerateState();
 
             // Save the mfa state back to the login request
-            loginReq.MFAToken = state;
+            loginReq.MFAToken = state.ToSecureString();
 
             // Get the URI of the Duo prompt from the client.  This includes an embedded authentication request.
             string promptUri = duoClient.GenerateAuthUri(loginReq.Username, state);

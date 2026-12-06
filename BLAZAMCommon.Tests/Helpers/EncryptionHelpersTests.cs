@@ -83,7 +83,7 @@ namespace BLAZAMCommon.Tests.Helpers
         // -------------------------------------
 
         [Fact]
-        public void Decrypt_String_NullInput_ReturnsEmptyString()
+        public void Decrypt_String_NullInput_ReturnsNull()
         {
             // Arrange
             string? input = null;
@@ -92,7 +92,7 @@ namespace BLAZAMCommon.Tests.Helpers
             var result = input.Decrypt();
 
             // Assert
-            Assert.Equal(string.Empty, result);
+            Assert.Null(result);
         }
 
         [Fact]
@@ -108,7 +108,7 @@ namespace BLAZAMCommon.Tests.Helpers
             // This assumes your Encryption.Instance.DecryptObject<string>() returns null
             // for invalid input, which the helper then converts to string.Empty.
             // If DecryptObject<string>() throws, this should be Assert.Throws<...>(...).
-            Assert.Equal(invalidCiphertext, result);
+            Assert.Equal(invalidCiphertext, result.FromSecureString());
         }
 
 

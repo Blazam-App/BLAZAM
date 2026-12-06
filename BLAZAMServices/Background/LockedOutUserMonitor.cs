@@ -70,7 +70,7 @@ namespace BLAZAM.Services.Background
 
                     if (user.LockoutTime > DateTime.UtcNow.AddDays(-1))
                     {
-                        ActiveDirectoryEvents.DirectoryEntryEvent.Invoke(new()
+                        ActiveDirectoryEvents.DirectoryEntryChangedEvent.Invoke(new()
                         {
                             EventType = ApplicationEventType.LockedOut,
                             Entry = user,
