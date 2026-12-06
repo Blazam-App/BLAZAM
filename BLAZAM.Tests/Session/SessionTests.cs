@@ -1,4 +1,5 @@
 ﻿using BLAZAM.Database.Models;
+using BLAZAM.Helpers;
 using BLAZAM.Session;
 using BLAZAM.Session.Interfaces;
 using Moq; // Added Moq namespace
@@ -186,7 +187,7 @@ namespace BLAZAM.Tests.Session
         public void MFARequest_Constructor_ShouldSetPropertiesCorrectly()
         {
             // Arrange
-            string expectedToken = "test-token-123";
+            var expectedToken = "test-token-123".ToSecureString();
             string expectedRedirectUrl = "/redirect/path";
             // Replaced hard-coded mock with Moq
             var mockUser = new Mock<IApplicationUserState>();
@@ -212,8 +213,8 @@ namespace BLAZAM.Tests.Session
             // Replaced hard-coded mocks with Moq
             var userA = new Mock<IApplicationUserState>().Object;
             var userB = new Mock<IApplicationUserState>().Object;
-            var requestA = new MFARequest(MfaType.CiscoDuo, tokenA, urlA, userA);
-            var requestB = new MFARequest(MfaType.CiscoDuo, tokenB, urlB, userB);
+            var requestA = new MFARequest(MfaType.CiscoDuo, tokenA.ToSecureString(), urlA, userA);
+            var requestB = new MFARequest(MfaType.CiscoDuo, tokenB.ToSecureString(), urlB, userB);
 
             // Act
             bool actualEquality = requestA.Equals((object)requestB);
@@ -226,7 +227,7 @@ namespace BLAZAM.Tests.Session
         public void MFARequest_Equals_Object_WithNull_ShouldReturnFalse()
         {
             // Arrange
-            var requestA = new MFARequest(MfaType.CiscoDuo, "token", "/url", new Mock<IApplicationUserState>().Object);
+            var requestA = new MFARequest(MfaType.CiscoDuo, "token".ToSecureString(), "/url", new Mock<IApplicationUserState>().Object);
 
             // Act
             bool actualEquality = requestA.Equals((object?)null);
@@ -239,7 +240,7 @@ namespace BLAZAM.Tests.Session
         public void MFARequest_Equals_Object_WithDifferentType_ShouldReturnFalse()
         {
             // Arrange
-            var requestA = new MFARequest(MfaType.CiscoDuo, "token", "/url", new Mock<IApplicationUserState>().Object);
+            var requestA = new MFARequest(MfaType.CiscoDuo, "token".ToSecureString(), "/url", new Mock<IApplicationUserState>().Object);
             var differentObject = new object();
 
             // Act
@@ -259,8 +260,8 @@ namespace BLAZAM.Tests.Session
             // Arrange
             var userA = new Mock<IApplicationUserState>().Object;
             var userB = new Mock<IApplicationUserState>().Object;
-            var requestA = new MFARequest(MfaType.CiscoDuo, tokenA, urlA, userA);
-            var requestB = new MFARequest(MfaType.CiscoDuo, tokenB, urlB, userB);
+            var requestA = new MFARequest(MfaType.CiscoDuo, tokenA.ToSecureString(), urlA, userA);
+            var requestB = new MFARequest(MfaType.CiscoDuo, tokenB.ToSecureString(), urlB, userB);
 
             // Act
             bool actualEquality = requestA.Equals(requestB);
@@ -273,7 +274,7 @@ namespace BLAZAM.Tests.Session
         public void MFARequest_Equals_MFARequest_WithNull_ShouldReturnFalse()
         {
             // Arrange
-            var requestA = new MFARequest(MfaType.CiscoDuo, "token", "/url", new Mock<IApplicationUserState>().Object);
+            var requestA = new MFARequest(MfaType.CiscoDuo, "token".ToSecureString(), "/url", new Mock<IApplicationUserState>().Object);
 
             // Act
             bool actualEquality = requestA.Equals(null);
@@ -287,8 +288,8 @@ namespace BLAZAM.Tests.Session
         {
             // Arrange
             var user = new Mock<IApplicationUserState>().Object;
-            var requestA = new MFARequest(MfaType.CiscoDuo, "same-token", "/urlA", user);
-            var requestB = new MFARequest(MfaType.CiscoDuo, "same-token", "/urlB", user); // Different URL, but same token
+            var requestA = new MFARequest(MfaType.CiscoDuo, "same-token".ToSecureString(), "/urlA", user);
+            var requestB = new MFARequest(MfaType.CiscoDuo, "same-token".ToSecureString(), "/urlB", user); // Different URL, but same token
 
             // Act & Assert
             Assert.Equal(requestA.GetHashCode(), requestB.GetHashCode());
@@ -299,8 +300,8 @@ namespace BLAZAM.Tests.Session
         {
             // Arrange
             var user = new Mock<IApplicationUserState>().Object;
-            var requestA = new MFARequest(MfaType.CiscoDuo, "token-A", "/url", user);
-            var requestB = new MFARequest(MfaType.CiscoDuo, "token-B", "/url", user);
+            var requestA = new MFARequest(MfaType.CiscoDuo, "token-A".ToSecureString(), "/url", user);
+            var requestB = new MFARequest(MfaType.CiscoDuo, "token-B".ToSecureString(), "/url", user);
 
             // Act & Assert
             // Note: Hash code collisions are possible but unlikely for simple string differences.
@@ -319,8 +320,8 @@ namespace BLAZAM.Tests.Session
         {
             // Arrange
             var user = new Mock<IApplicationUserState>().Object;
-            var requestA = new MFARequest(MfaType.CiscoDuo, tokenA, "/url", user);
-            var requestB = new MFARequest(MfaType.CiscoDuo, tokenB, "/url", user);
+            var requestA = new MFARequest(MfaType.CiscoDuo, tokenA.ToSecureString(), "/url", user);
+            var requestB = new MFARequest(MfaType.CiscoDuo, tokenB.ToSecureString(), "/url", user);
 
             // Act
             bool actualEquality = requestA == requestB;
@@ -344,7 +345,7 @@ namespace BLAZAM.Tests.Session
         public void MFARequest_EqualityOperator_OneNull_ShouldReturnFalse()
         {
             // Arrange
-            MFARequest? requestA = new MFARequest(MfaType.CiscoDuo, "token", "/url", new Mock<IApplicationUserState>().Object);
+            MFARequest? requestA = new MFARequest(MfaType.CiscoDuo, "token".ToSecureString(), "/url", new Mock<IApplicationUserState>().Object);
             MFARequest? requestB = null;
 
             // Act & Assert
@@ -361,8 +362,8 @@ namespace BLAZAM.Tests.Session
         {
             // Arrange
             var user = new Mock<IApplicationUserState>().Object;
-            var requestA = new MFARequest(MfaType.CiscoDuo, tokenA, "/url", user);
-            var requestB = new MFARequest(MfaType.CiscoDuo, tokenB, "/url", user);
+            var requestA = new MFARequest(MfaType.CiscoDuo, tokenA.ToSecureString(), "/url", user);
+            var requestB = new MFARequest(MfaType.CiscoDuo, tokenB.ToSecureString(), "/url", user);
 
             // Act
             bool actualInequality = requestA != requestB;
@@ -387,7 +388,7 @@ namespace BLAZAM.Tests.Session
         public void MFARequest_InequalityOperator_OneNull_ShouldReturnTrue()
         {
             // Arrange
-            MFARequest? requestA = new MFARequest(MfaType.CiscoDuo, "token", "/url", new Mock<IApplicationUserState>().Object);
+            MFARequest? requestA = new MFARequest(MfaType.CiscoDuo, "token".ToSecureString(), "/url", new Mock<IApplicationUserState>().Object);
             MFARequest? requestB = null;
 
             // Act & Assert
