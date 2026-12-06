@@ -371,6 +371,7 @@ namespace BLAZAM.ActiveDirectory
                 currentConnection.Timeout = TimeSpan.FromSeconds(5);
                 if (OperatingSystem.IsWindows())
                 {
+                    currentConnection.AuthType = AuthType.Negotiate;
                     currentConnection.SessionOptions.TcpKeepAlive = true;
                     currentConnection.SessionOptions.Signing = true;
                     currentConnection.SessionOptions.Sealing = true;
