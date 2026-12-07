@@ -141,7 +141,7 @@ namespace BLAZAM.Pages
                 DuoClientProvider duoClientProvider = new(DbFactory);
                 var resetReq = PasswordResetService.GetPasswordResetRequestFromMFAToken(State);
                 _userToReset = resetReq.User;
-                if (await duoClientProvider.VerifyCallback(Nav.BaseUri + "reset", _userToReset.SAMAccountName, Code))
+                if (await duoClientProvider.VerifyCallback(Nav.BaseUri + "reset", _userToReset.SAMAccountName, Code.ToSecureString()))
                 {
                     Token = resetReq.Token;
                     LoginRequest.Username = _userToReset.SAMAccountName;

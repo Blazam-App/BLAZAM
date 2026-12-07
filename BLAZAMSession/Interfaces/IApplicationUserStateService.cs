@@ -37,7 +37,7 @@ namespace BLAZAM.Session.Interfaces
         /// </summary>
         /// <param name="mfaToken">The MFA token to search for.</param>
         /// <returns>The <see cref="MFARequest"/> if found; otherwise, null.</returns>
-        MFARequest? GetMFARequest(string mfaToken);
+        MFARequest? GetMFARequest(SecureString mfaToken);
 
         /// <summary>
         /// Retrieves an existing <see cref="IApplicationUserState"/> for the given ClaimsPrincipal, or creates and caches a new one if none exists.
