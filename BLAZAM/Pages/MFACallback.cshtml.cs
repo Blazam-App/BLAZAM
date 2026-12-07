@@ -7,6 +7,7 @@ using DuoUniversal;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using System.Security;
 using System.Security.Claims;
 
 namespace BLAZAM.Pages
@@ -57,19 +58,27 @@ namespace BLAZAM.Pages
             {
                 throw new DuoException("Required state value was empty");
             }
+
+            var secureState = state.ToSecureString();
+            state = null;
+
             if (code.IsNullOrWhiteSpace())
             {
                 throw new DuoException("Required code value was empty");
             }
+
+            var secureCode = code.ToSecureString();
+            code = null;
+
             if (User != null && User.HasClaim(c => c.Type == ClaimTypes.Rsa))
             {
-                if (state == User.Claims.FirstOrDefault(c => c.Type == ClaimTypes.Rsa)?.Value)
+                if (secureState.FromSecureString() == User.Claims.FirstOrDefault(c => c.Type == ClaimTypes.Rsa)?.Value)
                 {
                     //This is a valid callback for this user
-                    var mFARequest = _userStateService.GetMFARequest(state);
+                    var mFARequest = _userStateService.GetMFARequest(secureState);
                     if (mFARequest != null)
                     {
-                        return await ProcessCallback(code, mFARequest);
+                        return await ProcessCallback(secureCode, mFARequest);
                     }
                 }
                 else
@@ -87,7 +96,7 @@ namespace BLAZAM.Pages
         /// <param name="code">The authorization code from Duo.</param>
         /// <param name="mFARequest">The MFA request containing user and redirect information.</param>
         /// <returns>An <see cref="IActionResult"/> indicating success or failure of authentication.</returns>
-        private async Task<IActionResult> ProcessCallback(string? code, MFARequest? mFARequest)
+        private async Task<IActionResult> ProcessCallback(SecureString? code, MFARequest? mFARequest)
         {
             if (await _duoClientProvider.VerifyCallback(Request.Scheme + "://" + Request.Host + "/mfacallback", mFARequest.User.Username, code))
             {
