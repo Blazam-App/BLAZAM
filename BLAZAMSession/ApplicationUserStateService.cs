@@ -213,11 +213,11 @@ namespace BLAZAM.Session
         /// <summary>Retrieves and removes an <see cref="MFARequest"/> from the queue based on the MFA token.</summary> 
         /// <param name="mfaToken">The MFA token to search for.</param> 
         /// <returns>The <see cref="MFARequest"/> if found; otherwise, null.</returns>
-        public MFARequest? GetMFARequest(string mfaToken)
+        public MFARequest? GetMFARequest(SecureString mfaToken)
         {
             lock (_mfaQueueLock)
             {
-                var request = _mfaLoginQueue.FirstOrDefault(q => q.MfaToken.Equals(mfaToken));
+                var request = _mfaLoginQueue.FirstOrDefault(q => q.MfaToken.FromSecureString().Equals(mfaToken.FromSecureString()));
                 if (request != null)
                 {
                     _mfaLoginQueue.Remove(request);
