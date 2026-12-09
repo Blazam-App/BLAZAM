@@ -10,7 +10,7 @@ namespace BLAZAM.Services.Background
     [AutoStartBackgroundService]
     public class LockedOutUserMonitor : ActiveDirectoryBackgroundServiceBase
     {
-
+        private const int MAX_FAILED_LOGON_EVENTS = 100;
 
         public LockedOutUserMonitor(IActiveDirectoryContextFactory activeDirectoryContextFactory, IAppDatabaseFactory dbFactory, IStringLocalizer<AppLocalization> appLocalization) : base(activeDirectoryContextFactory, dbFactory, appLocalization)
         {
@@ -115,7 +115,7 @@ namespace BLAZAM.Services.Background
                     if (!context.FailedADLogonEvents.Any(e => e.Timestamp.Equals(evt.Timestamp)))
                     {
 
-                        if (existing.Count > 9)
+                        if (existing.Count > MAX_FAILED_LOGON_EVENTS)
                         {
                             context.FailedADLogonEvents.Remove(existing.First());
                             existing.Remove(existing.First());
