@@ -56,10 +56,10 @@ namespace BLAZAM.Helpers
 
             try
             {
-                var ticketDataFormat = httpContext.RequestServices
+                var cookieAuthenticationOptions = httpContext.RequestServices
                     .GetRequiredService<IOptionsMonitor<CookieAuthenticationOptions>>()
-                    .Get(CookieAuthenticationDefaults.AuthenticationScheme)
-                    .TicketDataFormat;
+                    .Get(CookieAuthenticationDefaults.AuthenticationScheme);
+                var ticketDataFormat = cookieAuthenticationOptions.TicketDataFormat;
                 var ticket = ticketDataFormat.Unprotect(cookie);
                 if (ticket == null)
                 {
@@ -68,8 +68,8 @@ namespace BLAZAM.Helpers
 
                 var currentUtc = DateTimeOffset.UtcNow;
                 if (!ticket.Properties.IssuedUtc.HasValue ||
-                    (ticket.Properties.ExpiresUtc.HasValue &&
-                    ticket.Properties.ExpiresUtc < DateTimeOffset.UtcNow))
+                    !ticket.Properties.ExpiresUtc.HasValue ||
+                    ticket.Properties.ExpiresUtc < currentUtc)
                 {
                     return;
                 }
@@ -86,15 +86,28 @@ namespace BLAZAM.Helpers
                     ticket.Properties.ExpiresUtc = newExpiryTime;
 
                     var newCookie = ticketDataFormat.Protect(ticket);
+                    var configuredCookie = cookieAuthenticationOptions.Cookie;
+                    var cookieOptions = new CookieOptions
+                    {
+                        HttpOnly = configuredCookie.HttpOnly,
+                        Secure = cookieAuthenticationOptions.Cookie.SecurePolicy switch
+                        {
+                            CookieSecurePolicy.Always => true,
+                            CookieSecurePolicy.None => false,
+                            _ => httpContext.Request.IsHttps
+                        },
+                        SameSite = configuredCookie.SameSite,
+                        Path = configuredCookie.Path,
+                        Domain = configuredCookie.Domain,
+                        IsEssential = configuredCookie.IsEssential,
+                        MaxAge = configuredCookie.MaxAge,
+                        Expires = ticket.Properties.ExpiresUtc
+                    };
+
                     httpContext.Response.Cookies.Append(
                         CookieAuthenticationDefaults.CookiePrefix + CookieAuthenticationDefaults.AuthenticationScheme,
                         newCookie,
-                        new CookieOptions
-                        {
-                            HttpOnly = true,
-                            Secure = true,
-                            Expires = ticket.Properties.ExpiresUtc
-                        });
+                        cookieOptions);
                     if (userState != null)
                     {
                         userState.Ticket = ticket;
