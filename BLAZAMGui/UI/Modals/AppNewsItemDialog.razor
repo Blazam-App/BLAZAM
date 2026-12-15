@@ -2,9 +2,14 @@
 @inherits AppComponentBase
 
 
-<MudDialog>
+<MudDialog ContentClass="pt-0">
     <DialogContent>
-        @((MarkupString)Item.Body)
+        <MudText Typo="Typo.caption">
+            @Item.UpdatedAt.ToShortDateString()
+        </MudText>
+        <MudText Class="pt-3">
+            @((MarkupString)Item.Body)
+        </MudText>
 
     </DialogContent>
     <DialogActions>
