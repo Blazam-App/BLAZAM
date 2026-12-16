@@ -33,6 +33,7 @@
     <PackageReference Include="Microsoft.Extensions.Localization" />
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
     <PackageReference Include="MudBlazor" />
+    <PackageReference Include="MudBlazor.Markdown" />
     <PackageReference Include="Octokit" />
     <PackageReference Include="PreMailer.Net" />
     <PackageReference Include="Serilog" />

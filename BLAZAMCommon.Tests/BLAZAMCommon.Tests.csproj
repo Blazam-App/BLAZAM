@@ -33,6 +33,7 @@
 		<PackageReference Include="Microsoft.Playwright.NUnit" />
 		<PackageReference Include="Microting.EntityFrameworkCore.MySql" />
 		<PackageReference Include="Moq" />
+		<PackageReference Include="MudBlazor" />
 		<PackageReference Include="Serilog" />
 		<PackageReference Include="Serilog.Extensions.Logging" />
 		<PackageReference Include="System.DirectoryServices.Protocols" />
