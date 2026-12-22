@@ -97,6 +97,20 @@ namespace BLAZAM.Notifications.Services
             {
                 try
                 {
+                    var creatorId = notificationMessage.CreatorId ?? notificationMessage.Creator?.Id;
+
+                    // Clear any detached navigation instance from another DbContext
+                    notificationMessage.Creator = null;
+
+                    if (creatorId > 0 && context.UserSettings.Any(u => u.Id == creatorId))
+                    {
+                        notificationMessage.CreatorId = creatorId;
+                    }
+                    else
+                    {
+                        notificationMessage.CreatorId = null;
+                    }
+
                     context.NotificationMessages.Add(notificationMessage);
                     context.SaveChanges();
                     return context.NotificationMessages.First(nm => nm.Id == notificationMessage.Id);
