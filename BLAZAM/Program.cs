@@ -271,6 +271,7 @@ namespace BLAZAM
                 }
 
                 var cert = X509CertificateLoader.LoadPkcs12(certBytes,password:null);
+                certBytes = null;
                 Loggers.SystemLogger.Information("SSL Certificate '{@Subject}' loaded successfully.", cert.Subject);
                 return cert;
             }
