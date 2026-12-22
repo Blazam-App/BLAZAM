@@ -438,7 +438,7 @@ namespace BLAZAM.ActiveDirectory.Adapters
                 }
                 catch (Exception ex)
                 {
-                    Loggers.ActiveDirectoryLogger.Warning(ex, "Error converting attribute '{currentAttributeLdapName}'. It will be cached as null.");
+                    Loggers.ActiveDirectoryLogger.Warning(ex, "Error converting attribute '{currentAttributeLdapName}'. It will be cached as null.",currentAttributeLdapName);
                     existingCache.Attributes[currentAttributeLdapName.ToLower()] = null; // Cache null if conversion fails
                 }
 
